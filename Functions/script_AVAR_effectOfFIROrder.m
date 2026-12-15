@@ -56,6 +56,7 @@ legend_cell{1} = 'In';
 for index_order = 1:number_of_FIR_filters
     fir_filter_order = list_fir_filter_orders(index_order);
     fir_filter_num   = fir1(fir_filter_order,normalized_cutoff_frequency);
+    fir_filter_num   = fir1(fir_filter_order,[0.1, 0.9]);
     
     %% Synthesize the input signal
     white_noise  = fcn_AVAR_generateWhiteNoise(power_spectral_density,...
@@ -78,7 +79,7 @@ set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log',...
     'YScale','log','FontSize',13)
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
 xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
-ylim([10^-6.5 1e0])
+% ylim([10^-6.5 1e0])
 ax1 = gca;
 axes('Position',axis_position,'XAxisLocation','top',...
      'xLim',ax1.XLim*sampling_interval,'XScale','log','ytick',[],...

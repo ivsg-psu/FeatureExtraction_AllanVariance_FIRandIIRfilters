@@ -19,7 +19,7 @@ number_of_iterations = 500;
 
 list_of_iir_filter_orders   = (1:10);
 number_of_iir_filter_orders = numel(list_of_iir_filter_orders);
-list_of_normalized_cutoff_frequencies   = [(0.02:0.02:0.1), (0.2:0.2:0.8)];
+list_of_normalized_cutoff_frequencies   = [(0.02:0.04:0.1), (0.2:0.2:0.8)];
 number_of_normalized_cutoff_frequencies = numel(list_of_normalized_cutoff_frequencies);
 
 sampling_frequency   = 50; % [Hz]
@@ -30,8 +30,8 @@ p = floor(log2(number_of_time_steps));
 list_of_correlation_intervals   = 2.^(0:p-3)'; % List of correlation intervals
 list_of_correlation_time        = list_of_correlation_intervals*sampling_interval;
 number_of_correlation_intervals = numel(list_of_correlation_intervals);
-target_points = [round(number_of_time_steps/3), round(2*number_of_time_steps/3), ...
-                 number_of_time_steps];
+target_points = [floor(number_of_time_steps/4), 2*floor(number_of_time_steps/4), ...
+                 4*floor(number_of_time_steps/4)];
 number_of_target_points = numel(target_points);
 
 % Noise parameters
@@ -152,3 +152,40 @@ ylabel('Area of AVAR $[Unit^2]$','Interpreter','latex','FontSize',18)
 xlabel('IIR Filter Order','Interpreter','latex','FontSize',18)
 title('$(b)$','Interpreter','latex','FontSize',18)
 ylim([0 0.045])
+
+%%
+custom_color_map = [0, 0, 1; 1, 0.5333, 0; 0, 0, 0; ...
+                    0, 1, 0; 1, 0, 0; ...
+                    0, 1, 1; 0.5725, 0.1412, 0.1569];
+figure(10002)
+clf
+width = 585; height = 400; right = 100; bottom = 10;
+set(gcf, 'position', [right, bottom, width, height])
+axis_position = [85/width, 60/height, 415/width, 307/height];
+grid on
+yyaxis left
+yline(0.5*sum(NF_AVAR_IN1(1:end-1)+NF_AVAR_IN1(2:end)),'m-','Linewidth',1.2)
+hold on
+legend_cell{1} = 'No Filter';
+for i = 1:number_of_normalized_cutoff_frequencies
+    plot(list_of_iir_filter_orders,...
+         0.5*sum(estimated_AVAR(1:end-1,:,i)+estimated_AVAR(2:end,:,i),1),...
+         '-','Color',custom_color_map(i,:),'Linewidth',1.2)
+    legend_cell{i+1} = ['$\omega_{n} =$ ' num2str(list_of_normalized_cutoff_frequencies(i))];
+end % NOTE: END FOR loop 'number_of_normalized_cutoff_frequencies'
+set(gca,'Position',axis_position,...
+    'ytick',[0 0.01 0.02 0.03 0.04 0.05],'YColor','k','FontSize',13)
+ylabel('Area of AVAR $[Unit^2]$','Interpreter','latex','FontSize',18)
+xlabel('IIR Filter Order','Interpreter','latex','FontSize',18)
+ylim([0 0.05])
+
+yyaxis right
+yline(NF_MSE_IN1(target_points(end)),'m--','Linewidth',1.2)
+for i = 1:number_of_normalized_cutoff_frequencies
+    temp_var = estimated_MSE(target_points(2),:,i);
+    plot(list_of_iir_filter_orders,temp_var(:),'--','Color',custom_color_map(i,:),'Linewidth',1.2)
+end % NOTE: END FOR loop 'number_of_normalized_cutoff_frequencies'
+set(gca,'ytick',[0 0.01 0.02 0.03],'YColor',[0.5020, 0, 0.5020])
+legend(legend_cell,'NumColumns',3,'Location','best','Interpreter','latex','FontSize',13)
+ylabel('Mean Squared Error $[Unit^2]$','Interpreter','latex','FontSize',18)
+ylim([0 0.03])

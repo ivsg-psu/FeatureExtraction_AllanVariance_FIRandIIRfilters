@@ -49,7 +49,7 @@ for index_fir = 1:number_of_FIR_filters
     
     % Calculated Allan Variance
     matrix_AVAR(:,index_fir) = fcn_AVAR_avarFIR(power_spectral_density,random_walk_coefficient,...
-        list_of_correlation_intervals,filter_order,filter_weights,sampling_interval,0);
+        list_of_correlation_intervals,filter_order,filter_weights',sampling_interval,1);
 end % NOTE: END FOR loop 'number_of_FIR_filters'
 
 %% Demonstrate relative distance between AVAR curves
@@ -69,7 +69,7 @@ xticklabels(cellstr(num2str(xt(:),'2^{%d}')))
 set(gca,'YScale','log','FontSize',13)
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
 xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
-ylim([10^-4.5 1e0])
+ylim([10^-7 1e0])
 xlim([0 p-3])
 
 %% Estimate AVAR relative distance
@@ -87,4 +87,5 @@ ylabel('AVAR Relative Distance','Interpreter','latex','FontSize',18)
 xlabel('FIR Filter Order','Interpreter','latex','FontSize',18)
 title(['$M =$ ' num2str(iir_filter_order) ', $\omega_{n} =$ ' num2str(iir_cutoff_freq)],...
       'Interpreter','latex','FontSize',18)
-ylim([1e-20 1e5])
+ylim([1e-8 1e2])
+xlim([0 50])

@@ -37,17 +37,17 @@ set(gcf, 'position', [right, bottom, width, height])
 for index_plot = 1:3
 % IIR filter parameters
 if index_plot==1
-    list_of_FIR_filter_orders = [(2:4), (15:2:19)];
+    list_of_FIR_filter_orders = (3:4:23);
     % IIR filter parameters
     iir_filter_order = 3; %'n' in the function 'butter' (filter order)
     iir_cutoff_freq  = 0.25; %'Wn = fc/(fs/2)' in the function 'butter' (normalized cutoff frequency)
 elseif index_plot==2
-    list_of_FIR_filter_orders = [(13:15:43), (103:15:133)];
+    list_of_FIR_filter_orders = (26:40:226);
     % IIR filter parameters
     iir_filter_order = 3; %'n' in the function 'butter' (filter order)
     iir_cutoff_freq  = 0.02; %'Wn = fc/(fs/2)' in the function 'butter' (normalized cutoff frequency)
 elseif index_plot==3
-    list_of_FIR_filter_orders = [(22:20:62), (162:20:202)];
+    list_of_FIR_filter_orders = (22:66:352);
     % IIR filter parameters
     iir_filter_order = 5; %'n' in the function 'butter' (filter order)
     iir_cutoff_freq  = 0.02; %'Wn = fc/(fs/2)' in the function 'butter' (normalized cutoff frequency)
@@ -71,7 +71,7 @@ for i = 1:number_of_iterations
     filtered_test_signal = filtered_test_signal(iir_filter_order+1:end);
     
     % Estimate AVAR
-    matrix_AVAR(:,i) = fcn_AVAR_favar([filtered_test_signal; 0],...
+    matrix_AVAR(:,i) = fcn_AVAR_favar([random_walk(iir_filter_order+1:end)-filtered_test_signal; 0],...
                        list_of_correlation_intervals);
 end % NOTE: END for loop 'number_of_iterations'
 estimated_avar_output = matrix_AVAR(:,1);
@@ -99,7 +99,7 @@ for i = 1:number_of_FIR_filters
     
     % Calculated Allan Variance
     calculated_avar = fcn_AVAR_avarFIR(power_spectral_density,random_walk_coefficient,...
-        list_of_correlation_intervals,filter_order,filter_weights,sampling_interval,0);
+        list_of_correlation_intervals,filter_order,filter_weights',sampling_interval,1);
     
     % Plot AVAR curves
     if i==1
@@ -124,7 +124,7 @@ for i = 1:number_of_FIR_filters
             set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'YTickLabel',[],'XScale','log','YScale','log','FontSize',13)
         end
         xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',17)
-        ylim([10^-8.5 1e0])
+        ylim([1e-8 1e0])
         ax1 = gca;
         axes('Position',axis_position,'XAxisLocation','top',...
              'xLim',ax1.XLim*sampling_interval,'XScale','log','ytick',[],...

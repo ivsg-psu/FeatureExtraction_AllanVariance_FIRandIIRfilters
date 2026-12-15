@@ -16,7 +16,7 @@ rng('default')
 
 %% Define inputs and other parameters
 fir_filter_order = 50;
-list_normalized_cutoff_frequencies = [(0.02:0.02:0.1), (0.2:0.2:0.8)];
+list_normalized_cutoff_frequencies = [(0.02:0.02:0.1)];%, (0.2:0.2:0.8)];
 number_of_FIR_filters              = numel(list_normalized_cutoff_frequencies);
 
 sampling_frequency   = 50; % [Hz]
@@ -58,6 +58,7 @@ legend_cell{1} = 'In';
 for index_freq = 1:number_of_FIR_filters
     normalized_cutoff_frequency = list_normalized_cutoff_frequencies(index_freq);
     fir_filter_num              = fir1(fir_filter_order,normalized_cutoff_frequency);
+    fir_filter_num              = fir1(fir_filter_order,[normalized_cutoff_frequency, 0.9]);
     
     fir_filter_output = filter(fir_filter_num,1,input_signal);
     fir_filter_output = fir_filter_output(fir_filter_order+1:end);
@@ -65,14 +66,14 @@ for index_freq = 1:number_of_FIR_filters
     %% Estimate AVAR of output of FIR filter
     avar_output = fcn_AVAR_favar([fir_filter_output; 0],list_of_correlation_intervals);
     plot(list_of_correlation_intervals,avar_output,'Color',custom_color_map(index_freq,:),'Linewidth',1.2)
-    legend_cell{index_freq+1} = ['$\omega_{n} =$ ' num2str(normalized_cutoff_frequency)];
+    legend_cell{index_freq+1} = ['$\omega_{n_{L}} =$ ' num2str(normalized_cutoff_frequency)];
 end % NOTE: END FOR loop 'number_of_iterations'
 legend(legend_cell,'NumColumns',2,'Location','best','Interpreter','latex','FontSize',13)
 set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log',...
     'YScale','log','FontSize',13)
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
 xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
-ylim([10^-6.5 1e0])
+% ylim([10^-6.5 1e0])
 ax1 = gca;
 axes('Position',axis_position,'XAxisLocation','top',...
      'xLim',ax1.XLim*sampling_interval,'XScale','log','ytick',[],...

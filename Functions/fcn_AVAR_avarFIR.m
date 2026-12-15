@@ -125,10 +125,8 @@ end
 %  | |  | | (_| | | | | |
 %  |_|  |_|\__,_|_|_| |_|
 % 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-if 0==noise_model
-    % AVAR of output in FIR filter error with Random Walk corrupted by white
-    % nosie
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%            
+if 0==noise_model || 2==noise_model
     R_delta = fcn_AVAR_RDeltaRandomWalk(random_walk_coefficient,...
               list_of_correlation_intervals,0,sampling_interval) + ...
               fcn_AVAR_RDeltaWhiteNoise(power_spectral_density,...
@@ -143,9 +141,9 @@ if 0==noise_model
             sum(fir_filter_num(1:fir_filter_order+1-q).*fir_filter_num(1+q:fir_filter_order+1))*R_delta;
     end % NOTE: END FOR loop 'fir_filter_order'
     allan_variance = sum_R_delta;
+    
 elseif 1==noise_model
-    % Calculated Allan Variance
-    rw_fir_filter_num = fir_filter_num-[1, zeros(1,fir_filter_order)];
+    rw_fir_filter_num = fir_filter_num-[1,zeros(1,fir_filter_order)];
     R_delta_WN = fcn_AVAR_RDeltaWhiteNoise(power_spectral_density,...
                  list_of_correlation_intervals,0,sampling_interval);
     R_delta_RW = fcn_AVAR_RDeltaRandomWalk(random_walk_coefficient,...
@@ -162,7 +160,7 @@ elseif 1==noise_model
             sum(rw_fir_filter_num(1:fir_filter_order+1-q).*rw_fir_filter_num(1+q:fir_filter_order+1))*R_delta_RW;
     end % NOTE: END FOR loop 'fir_filter_order'
     allan_variance = sum_R_delta;
-end % NOTE: END IF statement
+end % NOTE: END IF statement 'noise_model'
 
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

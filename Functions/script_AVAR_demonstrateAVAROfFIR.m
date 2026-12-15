@@ -25,7 +25,7 @@ fir_noise_model = 0;
 fir_filter_order            = 50;
 normalized_cutoff_frequency = 0.25;
 fir_filter_num              = fir1(fir_filter_order,normalized_cutoff_frequency);
-
+% fir_filter_num = fir1(fir_filter_order,[0.01, 0.9]);
 sampling_frequency   = 50; % [Hz]
 sampling_interval    = 1/sampling_frequency; % [second]
 number_of_time_steps = 2^19;
@@ -58,14 +58,13 @@ for index_iter = 1:number_of_iterations
     
     if index_iter==number_of_iterations
         %% Demonstrate FIR filter
-        input_length = 20;
-        input_data   = input_signal(1:fir_filter_order+input_length);
+        input_length = 20+fir_filter_order;
+        input_data   = 1+input_signal(1:input_length);
         fir_output_signal = filter(fir_filter_num,1,input_data);
-        fir_output_signal = fir_output_signal(fir_filter_order+1:end);
         
         % Plot the input and its FIR output
-        yLim_min   = min([input_data(fir_filter_order+1:end), fir_output_signal],[],'all');
-        yLim_max   = max([input_data(fir_filter_order+1:end), fir_output_signal],[],'all');
+        yLim_min   = min([input_data, fir_output_signal],[],'all');
+        yLim_max   = max([input_data, fir_output_signal],[],'all');
         yLim_Range = 0.1*(yLim_max-yLim_min);
         xLim_min   = 0;
         xLim_max   = input_length-1;
@@ -76,10 +75,10 @@ for index_iter = 1:number_of_iterations
         set(gcf, 'position', [right, bottom, width, height])
         hold on
         grid on
-        plot((0:input_length-1)',input_data(fir_filter_order+1:end),'k.','Markersize',13)
-        plot((0:input_length-1)',fir_output_signal,'m*','Markersize',8)
-        set(gca,'xtick',[3 7 11 15 19],'Fontsize',13)
-        legend('Input','Output','Location','best','Interpreter','latex','Fontsize',13)
+        plot((0:input_length-1)',input_data,'k.','Markersize',8)
+        plot((0:fir_filter_order-1)',fir_output_signal(1:fir_filter_order),'bo','Markersize',4)
+        plot((fir_filter_order:input_length-1)',fir_output_signal(fir_filter_order+1:end),'m*','Markersize',4)
+        legend('Input','Trimmed Output','Final Output','Location','best','Interpreter','latex','Fontsize',13)
         ylabel('Amplitude $[Unit]$','Interpreter','latex','Fontsize',18)
         xlabel('Time Step $[Number \: of \; Samples]$','Interpreter','latex','Fontsize',18)
         title(['$p =$ ' num2str(fir_filter_order) ', $\omega_{n} =$ ' num2str(normalized_cutoff_frequency)],...
@@ -154,8 +153,8 @@ for index_iter = 1:number_of_iterations
         plot(list_of_correlation_intervals,avar_output_lb,'m--','Linewidth',1)
         plot(list_of_correlation_intervals,avar_output_ub,'m-.','Linewidth',1)
         plot(list_of_correlation_intervals,calculated_avar,'k','Linewidth',1.2)
-        legend('Estimated',[num2str(100*confidence_coefficient) '$\%$ LB'],...
-               [num2str(100*confidence_coefficient) '$\%$ UB'],'Calculated',...
+        legend('Sampled data',[num2str(100*confidence_coefficient) '$\%$ LB'],...
+               [num2str(100*confidence_coefficient) '$\%$ UB'],'Properties',...
                'NumColumns',2,'Location','best','Interpreter','latex','FontSize',13)
         set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log','YScale','log','FontSize',13)
         ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
