@@ -188,7 +188,7 @@ A test that ends without an error has passed. Problems that are known but not fi
 
 ## Known Limits
 
-* The `.fig` and `.eps` figures in `/Images` are from January 2024. Some scripts have changed since, so a script may not give exactly the saved figure.
+* The `.fig` and `.eps` figures in `/Images` are from January 2024, and some scripts have changed since. `Documents/Documentation_FIRandIIRfilters_figureCheck.md` lists which figures the scripts still give, and three figures with wrong values.
 * The formulas treat a random walk as continuous. For sampled data they are too low at very short intervals: by a third at 1 sample, by about 3 percent at 4 samples, by less than 1 percent from 8 samples on.
 * Give `fcn_AVAR_favar` a list of intervals that starts at 1. A list that starts at 4 or more gives wrong values without a warning.
 * `fcn_AVAR_empiricalDOFofAVARofNoise` gives a wrong value for flicker noise (`'fn'`) at an interval of 1. No script here uses it.

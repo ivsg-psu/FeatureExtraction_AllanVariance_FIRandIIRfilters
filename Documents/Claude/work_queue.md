@@ -1,5 +1,5 @@
-# Work queue: FIRandIIRfilters   (updated 2026-12-24)
-Next IDs: Q008 · S001 · W011 · D010 · T001 · B002 · L001 · R001
+# Work queue: FIRandIIRfilters   (updated 2026-12-25)
+Next IDs: Q010 · S001 · W012 · D010 · T001 · B002 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -18,47 +18,49 @@ Next IDs: Q008 · S001 · W011 · D010 · T001 · B002 · L001 · R001
 - **Shared functions**: the 12 `fcn_AVAR_` functions whose home is AllanVarianceClassLibrary. `fcn_AVAR_filterButterworth` is this repo's own.
 
 ## Priorities
-*As of: 2026-12-24 23:37*
+*As of: 2026-12-25 00:13*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 Each saved figure is matched to the script and settings that make it
-*Two of the figures were compared number by number with their scripts and are equal. The others are from January 2024, and most of their scripts changed on 2026-12-14.*
-- **Status:** Now
+### #1 The saved figures are right, and fit what the papers say
+*All 21 figures were compared with their scripts. 7 come from the present scripts, 14 only from the settings of January 2024; 3 of those hold wrong values.*
+- **Status:** Waiting
 - **Goal:** G1
-- **What:** For each remaining `.fig` in `Images/`, run its script and compare the curves; list which figures are equal and which are out of date.
-- **Why:** Sean's group uses the figures for papers, so a figure must be one that the code still gives.
-- **How:** The random seed is fixed, so equal means equal to rounding error, as for `fir_effectOfOrder` and `fir_effectOfNormalizedFreq`. Expected to differ: `iir_avarEquiFIR` (its thick curve was the lower bound), and the IIR order and cutoff figures of `script_AVAR_analyzeRWinIIRfilter.m`. The long scripts may take hours; time one repeat first.
-- **Then:** Sean says which out-of-date figures to make again.
-- **Next by:** Claude
-- **Next:** List each figure with the script that draws it, and time one repeat of the long scripts.
-- **Sean's part:** Light: decide on the out-of-date figures
-- **Duration:** not known until one repeat is timed
-- **Can start:** after the merge
-- **As of:** 2026-12-24 23:37
-- **ID:** W010
+- **What:** Make again the three figures with wrong values (`fir_type1AreaOfAVARplusSignalEg2`, `iir_type1ConstantMSE`, `iir_type1AreaOfAVARvsMSE`), and settle which definition of the matching FIR filter holds for the six "AVAR-equivalent" figures.
+- **Why:** Sean's group uses the figures for papers. The two definitions give different orders (118 or 226 for the same IIR filter).
+- **How:** `Documents/Documentation_FIRandIIRfilters_figureCheck.md` holds the result for each figure, two comparison pictures and the settings.
+- **Then:** Claude makes the figures; Sean looks at them and merges.
+- **Next by:** Sean
+- **Next:** Answer Q008 and Q009.
+- **Sean's part:** Light: two answers, then a look at the new figures
+- **Duration:** Claude 30 min, Sean 10 min
+- **Can start:** when Q008 or Q009 is answered
+- **Waits on:** Q008, Q009
+- **As of:** 2026-12-25 00:13
+- **ID:** W011
 
 ### #2 The shared functions are corrected in their home and brought back here
-*Tests here confirmed a wrong flicker-noise formula and three smaller problems in shared functions. They are not fixed here: the home repo does that.*
+*The home repo took the request. Its own copy already has the right flicker formula, and the lost error reasons are fixed on its branch, not released yet.*
 - **Status:** Blocked
 - **Goal:** G3
-- **What:** Request REQ_FIRandIIRfilters_W009: the flicker formula at interval 1, lost error reasons, a missing check, a wrong header. The interval-list problem of `fcn_AVAR_favar` (W003) is already being tested there.
+- **What:** Request REQ_FIRandIIRfilters_W009, taken there as its W009 on 2026-12-24: the flicker formula (right in its copy), lost error reasons (fixed, not released), a missing check (waits for a list of callers), a header line on sampled data (promised). `fcn_AVAR_avarFIR` and `fcn_AVAR_RDeltaRandomWalk` are not in that repo, so they are this repo's to fix; the wrong header of `fcn_AVAR_avarFIR` is corrected here. The interval-list problem of `fcn_AVAR_favar` (W003) is being tested there.
 - **Why:** Other repos use the same functions. No script here uses flicker noise, and all interval lists here start at 1, so results here are not affected.
 - **How:** When the receipt says Done, bring the corrected functions here and move the "KNOWN PROBLEM" cases of the tests to their BUG sections.
 - **Then:** Claude compares all 12 copies with the home repo's, if Sean allows reading it.
 - **Next by:** AllanVarianceClassLibrary
-- **Next:** Answer the request with a receipt.
+- **Next:** Release the corrected functions and add Done to the receipt.
 - **Sean's part:** Unattended: nothing now
 - **Duration:** Claude 20 min
 - **Can start:** when the receipt says Done
-- **Waits on:** AllanVarianceClassLibrary (REQ_FIRandIIRfilters_W009)
-- **As of:** 2026-12-24 23:33
+- **Waits on:** AllanVarianceClassLibrary (REQ_FIRandIIRfilters_W009, taken)
+- **As of:** 2026-12-25 00:13
 - **ID:** W009
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- none open. Waiting on Sean: the merge MRG1 of branch `claude/2026-12-24-kit-add` (kit setup, fixes, tests, new README).
+- **Q008**: Should Claude make the three figures with wrong values again: `fir_type1AreaOfAVARplusSignalEg2`, `iir_type1ConstantMSE` and `iir_type1AreaOfAVARvsMSE`? (A) Yes, with the settings of January 2024 and the errors corrected, so they fit the other saved figures. (B) Yes, with the settings of the present scripts; the other FIR and IIR error figures are then made again too. (C) No: they stay, and the figure-check page keeps the warning (W011).
+- **Q009**: Which definition of the matching FIR filter do the papers use? (A) The AVAR of the error, as in the present scripts: Claude makes the six "AVAR-equivalent" figures again. (B) The AVAR of the output, as in the saved figures: Claude sets the scripts back to it. (C) Both: a switch at the top of each script, and a figure for each (W011).
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -89,6 +91,8 @@ Next IDs: Q008 · S001 · W011 · D010 · T001 · B002 · L001 · R001
 5. The header of `fcn_AVAR_avarFIR.m`, and 6. the error texts that do not match: shared functions, sent as W009.
 
 ## Finished (newest first)
+- 2026-12-25 W010 Each of the 21 saved figures is matched to its script and settings: `Documents/Documentation_FIRandIIRfilters_figureCheck.md`. What to do with the old ones is W011.
+- 2026-12-24 MRG1 merged by Sean: `main` is at 505e8eb (kit setup and the first batch).
 - 2026-12-24 W001 A switch in the two FIR effect scripts picks low-pass or band-pass (D007). With low-pass, both saved figures come out equal to rounding error. Commit: see git log.
 - 2026-12-24 W008 The two Java crash logs are removed (D008); `.gitignore` keeps new ones out (same commit).
 - 2026-12-24 W002 The IIR order study uses stable filters: bug confirmed (B001) and fixed (commit 7762f92).

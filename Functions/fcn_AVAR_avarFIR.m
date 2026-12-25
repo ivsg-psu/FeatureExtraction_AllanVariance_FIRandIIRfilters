@@ -2,25 +2,29 @@ function allan_variance = ...
     fcn_AVAR_avarFIR(power_spectral_density,random_walk_coefficient,...
     list_of_correlation_intervals,fir_filter_order,fir_filter_num,...
     sampling_interval,noise_model,varargin)
-%% fcn_AVAR_avarMA
-%   This function calculates AVAR of error in MA filter.
+%% fcn_AVAR_avarFIR
+%   This function calculates AVAR of the output, or of the error, of an FIR
+%   filter from the filter's weights, without simulating a signal.
 %
 % FORMAT:
 %   allan_variance = ...
-%       fcn_AVAR_avarMA(power_spectral_density,random_walk_coefficient,...
-%       list_of_correlation_intervals,window_length,sampling_interval,noise_model)
+%       fcn_AVAR_avarFIR(power_spectral_density,random_walk_coefficient,...
+%       list_of_correlation_intervals,fir_filter_order,fir_filter_num,...
+%       sampling_interval,noise_model)
 %
 % INPUTS:
 %   power_spectral_density: Power spectral density of white noise [unit^2 s].
 %   random_walk_coefficient: Noise coefficient for random walk [unit/sqrt(s)].
 %   list_of_correlation_intervals: A M x 1 vector containing list of 
 %   correlation intervals.
-%   window_length: Window length of MA filter.
+%   fir_filter_order: Order of the FIR filter, a positive integer.
+%   fir_filter_num: A 1 x (fir_filter_order+1) vector (a row) with the
+%   weights of the FIR filter.
 %   sampling_interval: Sampling interval [s].
 %   noise_model:
-%       0-> AVAR of output of MA filter
-%       1-> Random walk corrupted by white noise
-%       2-> Constant corrupted by random walk and white noise
+%       0-> AVAR of output of FIR filter
+%       1-> AVAR of error, random walk corrupted by white noise
+%       2-> AVAR of error, constant corrupted by random walk and white noise
 %   varargin: figure number for debugging.
 %
 % OUTPUTS:
@@ -29,10 +33,17 @@ function allan_variance = ...
 %
 % EXAMPLES:
 %   See the script:
-%       script_test_fcn_AVAR_avarMA.m for a full test suite.
+%       script_test_fcn_AVAR_avarFIR.m for a full test suite.
 %
 % This script was written on 2023_09_08 by Satya Prasad
 % Questions or comments? szm888@psu.edu
+
+% REVISION HISTORY:
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_avarFIR
+%   % * The header describes this function; it was the one of
+%   %   fcn_AVAR_avarMA. No code changed
 
 flag_do_debug = 0; % Flag to plot the results for debugging
 flag_do_plot  = 0; % Flag to plot the results
