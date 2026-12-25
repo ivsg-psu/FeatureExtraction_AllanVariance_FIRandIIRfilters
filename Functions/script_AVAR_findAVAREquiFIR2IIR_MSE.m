@@ -1,10 +1,17 @@
-%%%%%%%%%%%%%%%%%%%% script_AVAR_findAVAREquiFIR2IIR.m %%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%% script_AVAR_findAVAREquiFIR2IIR_MSE.m %%%%%%%%%%%%%%%%%%
 %% Purpose:
-%   The purpose of this script is to find a AVAR equivalent FIR filter of 
-%   an IIR filter using relative difference in AVAR.
-% 
+%   The purpose of this script is to compare FIR approximations of an IIR
+%   filter with the IIR filter itself, using the mean squared difference of
+%   their outputs.
+%
 % Author:  Satya Prasad
 % Created: 2023/12/06
+
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_AVAR_findAVAREquiFIR2IIR_MSE
+%   % * The header names this file and says what it does
 
 %% Prepare the workspace
 clear all %#ok<CLALL>

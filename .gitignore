@@ -31,5 +31,20 @@ codegen/
 # Octave session info
 octave-workspace
 
+# Java crash logs, written by MATLAB's Java when it crashes
+hs_err_pid*.log
+replay_pid*.log
+
 # Folders
 Utilities/
+
+# --- Claude_BrennanStarterKit (core) ---
+# Personal Claude notes and settings for this repo (one per computer and person)
+CLAUDE.local.md
+.claude/settings.local.json
+# Office lock files of documents open in Word/PowerPoint/Excel
+~$*
+# Large data: over 20 MB, never committed (KIT-D006)
+LargeData/
+# Permission-prompt log (KIT-D048): commands as typed, kept on this computer
+Documents/Claude/permission_requests.tsv

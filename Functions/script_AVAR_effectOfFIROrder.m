@@ -6,6 +6,13 @@
 % This script was written on 2024_01_02 by Satya Prasad
 % Questions or comments? szm888@psu.edu
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_AVAR_effectOfFIROrder
+%   % * A switch picks a low-pass or a band-pass filter. Before, the
+%   %   band-pass filter always replaced the low-pass one
+
 %% Prepare the workspace
 clear all %#ok<CLALL>
 close all
@@ -15,7 +22,12 @@ clc
 rng('default')
 
 %% Define inputs and other parameters
-normalized_cutoff_frequency = 0.02;
+flagUseBandPass = false; % EDIT HERE. false: low-pass (as in Images/), true: band-pass
+if flagUseBandPass
+    normalized_cutoff_frequency = [0.1, 0.9]; % keeps what lies between the two
+else
+    normalized_cutoff_frequency = 0.02;       % keeps what lies below
+end
 list_fir_filter_orders      = [(2:5:30), (35:15:100)];
 number_of_FIR_filters       = numel(list_fir_filter_orders);
 
@@ -56,7 +68,6 @@ legend_cell{1} = 'In';
 for index_order = 1:number_of_FIR_filters
     fir_filter_order = list_fir_filter_orders(index_order);
     fir_filter_num   = fir1(fir_filter_order,normalized_cutoff_frequency);
-    fir_filter_num   = fir1(fir_filter_order,[0.1, 0.9]);
     
     %% Synthesize the input signal
     white_noise  = fcn_AVAR_generateWhiteNoise(power_spectral_density,...
@@ -79,7 +90,9 @@ set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log',...
     'YScale','log','FontSize',13)
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
 xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
-% ylim([10^-6.5 1e0])
+if ~flagUseBandPass
+    ylim([10^-6.5 1e0])
+end
 ax1 = gca;
 axes('Position',axis_position,'XAxisLocation','top',...
      'xLim',ax1.XLim*sampling_interval,'XScale','log','ytick',[],...
