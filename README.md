@@ -24,11 +24,13 @@ This repo uses the Allan variance to study digital filters. It shows how the ord
    * [Core Functions](#core-functions)
    * [Basic Support Functions](#basic-support-functions)
 5. [Usage](#usage)
+   * [Demos](#demos)
    * [Study Scripts](#study-scripts)
    * [Tests](#tests)
 6. [Known Limits](#known-limits)
 7. [License](#license)
-8. [Contact](#contact)
+8. [Release Notes](#release-notes)
+9. [Contact](#contact)
 
 ***
 
@@ -62,7 +64,7 @@ The Allan variance (AVAR) looks at how much the average of a signal changes from
 
 ### Installation
 
-1. Install MATLAB with the Signal Processing Toolbox and the Statistics and Machine Learning Toolbox. The tests were last run with R2025b.
+1. Install MATLAB R2025b or later, with the Signal Processing Toolbox and the Statistics and Machine Learning Toolbox.
 
 2. Clone the repo:
 
@@ -70,15 +72,15 @@ The Allan variance (AVAR) looks at how much the average of a signal changes from
    git clone https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_FIRandIIRfilters
    ```
 
-3. In MATLAB, go to the `Functions` folder. No other setup is needed.
-
-4. Check that it works:
+3. In MATLAB, run the main script in the root of the folder:
 
    ```matlab
-   script_test_fcn_AVAR_favar
+   script_demo_FIRandIIRfilters
    ```
 
-   It opens one figure and ends without an error.
+   It installs the libraries listed in `dependencies.json`, if there are any, puts the repo's folders on the MATLAB path, and opens a menu of demos.
+
+4. Confirm it works: click a demo in the menu (or type its number). It plays as panels, with buttons along the bottom to step back and forward, pause, change speed, and close.
 
 **Note:** the study scripts (`script_AVAR_...`) start with `clear all`, `close all` and `clc`. Save your own work in MATLAB before running one.
 
@@ -91,10 +93,13 @@ The Allan variance (AVAR) looks at how much the average of a signal changes from
 
 ### Directories
 
+* `/DemoScripts`: short demos, run from the menu of `script_demo_FIRandIIRfilters`.
 * `/Functions`: all functions, their test scripts, and the study scripts.
-* `/Images`: the figures, as `.fig` (opens in MATLAB) and `.eps` (for papers).
-* `/Data`: no data yet; all signals are simulated.
-* `/Documents`: notes and records of the work on this repo.
+* `/Images`: the figures, as `.fig` (opens in MATLAB) and `.eps` (for papers), and the pictures used in the documents.
+* `/Data`: no data; all signals are simulated.
+* `/Documents`: an explanation of each demo, the check of the figures, and records of the work on this repo.
+* `/Installer`: the function that downloads the libraries listed in `dependencies.json`. It is a copy from [DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools).
+* `/Utilities`: made by the installer, one folder per library. Not part of the repo.
 
 ### Dependencies
 
@@ -131,6 +136,9 @@ Type `help` and the function's name in MATLAB to see its inputs and outputs, for
 | `fcn_AVAR_RDeltaRandomWalk` | Autocorrelation used by `fcn_AVAR_avarFIR`, for a random walk |
 | `fcn_AVAR_empiricalDOFofAVARofNoise` | Degrees of freedom of an Allan variance estimate, used for the confidence curves |
 | `fcn_AVAR_checkInputsToFunctions` | Checks the inputs of the other functions |
+| `fcn_FIRandIIRfilters_demoPanels` | Plays a demo as panels, with buttons to step through it |
+| `fcn_FIRandIIRfilters_demoMenu` | The menu of demos |
+| `fcn_FIRandIIRfilters_demoIcon` | Draws the icons on the buttons of the two functions above |
 
 [Back to top](#featureextraction_allanvariance_firandiirfilters)
 
@@ -150,9 +158,19 @@ loglog(intervals, allanVariance)
 
 The function wants 2^p+1 points and does not use the last one, so a zero is added at the end.
 
+### Demos
+
+The menu of `script_demo_FIRandIIRfilters` runs these. Each takes under a minute, and each has a page that explains it.
+
+| Demo | What it shows |
+|---|---|
+| [firFilterError](Documents/Documentation_FIRandIIRfilters_DemoExplanation_firFilterError.md) | How much FIR filtering is enough |
+| [iirFilterError](Documents/Documentation_FIRandIIRfilters_DemoExplanation_iirFilterError.md) | The best cutoff frequency of an IIR filter |
+| [matchingFilter](Documents/Documentation_FIRandIIRfilters_DemoExplanation_matchingFilter.md) | The FIR filter that acts like a given IIR filter |
+
 ### Study Scripts
 
-Start with the first two. The scripts marked *long* repeat a simulation hundreds of times; lower `number_of_iterations` near the top for a quick look.
+These made the figures in `/Images`. Start with the first two. The scripts marked *long* repeat a simulation hundreds of times; lower `number_of_iterations` near the top for a quick look.
 
 | Script | What it shows |
 |---|---|
@@ -201,6 +219,12 @@ A test that ends without an error has passed. Problems that are known but not fi
 ## License
 
 Distributed under the MIT License. See `LICENSE` for more information.
+
+***
+
+## Release Notes
+
+No release yet. The changes since the first version are in the revision history of `script_demo_FIRandIIRfilters.m`.
 
 ***
 

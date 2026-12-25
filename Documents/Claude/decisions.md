@@ -68,3 +68,13 @@ Affects: Images/ (fir_type1AreaOfAVARplusSignalEg2, iir_type1ConstantMSE, iir_ty
 "(A) The error": the papers find the matching ("AVAR-equivalent") FIR filter from the Allan variance of the error, as the present scripts do.  ← Q009
 Why: not given.
 Affects: the six AVAR-equivalent figures, script_AVAR_findAVAREquiFIR2IIR_new.m, W011.
+
+## D012 · 2026-12-25 about 00:40 ET · Sean Brennan
+"(A) Yes, these releases": while Sean is away, the installer may download released ivsg-psu libraries into Utilities/ (DebugTools, and AllanVarianceClassLibrary once released), and Claude may run them hidden in MATLAB.  ← Q010
+Why: to test the installer and use the library.
+Affects: W012, W014.
+
+## D013 · 2026-12-25 about 00:40 ET · Sean Brennan
+"(A) To an Archive folder": once the release replaces them, the local copies of the shared functions move to Archive/ with git mv, off the MATLAB path.  ← Q011
+Why: nothing is deleted, and it is easy to undo.
+Affects: Functions/, W009, W012.

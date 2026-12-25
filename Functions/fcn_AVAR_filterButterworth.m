@@ -47,6 +47,10 @@ function outputSignal = fcn_AVAR_filterButterworth(filterOrder, cutoffFrequency,
 % - In fcn_AVAR_filterButterworth
 %   % * Wrote the function, to replace butter and filter with coefficients
 %   %   b and a, which were unstable at orders 50 and up
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_filterButterworth
+%   % * The two debug flags carry this repo's name (IVSG template)
 
 % TO-DO:
 %
@@ -67,10 +71,10 @@ flag_check_inputs = 1;
 if flag_max_speed
     flag_check_inputs = 0;
 else
-    if strcmp(getenv('MATLABFLAG_AVAR_FLAG_CHECK_INPUTS'),'0')
+    if strcmp(getenv('MATLABFLAG_FIRANDIIRFILTERS_FLAG_CHECK_INPUTS'),'0')
         flag_check_inputs = 0;
     end
-    if strcmp(getenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG'),'1')
+    if strcmp(getenv('MATLABFLAG_FIRANDIIRFILTERS_FLAG_DO_DEBUG'),'1')
         flag_do_debug = 1;
     end
 end
