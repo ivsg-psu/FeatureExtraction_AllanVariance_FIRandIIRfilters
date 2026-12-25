@@ -158,8 +158,8 @@ Start with the first two. The scripts marked *long* repeat a simulation hundreds
 |---|---|
 | `script_AVAR_demonstrateAVAROfFIR` | An FIR filter in time, and AVAR of its input and output |
 | `script_AVAR_demonstrateAVAROfIIR` | The same for an IIR filter (*long*) |
-| `script_AVAR_effectOfFIROrder` | How FIR order changes the AVAR of the output (band-pass filter) |
-| `script_AVAR_effectOfFIRNormalizedFreq` | How FIR cutoff frequency changes it (band-pass filter) |
+| `script_AVAR_effectOfFIROrder` | How FIR order changes the AVAR of the output. `flagUseBandPass` at the top picks a low-pass or a band-pass filter |
+| `script_AVAR_effectOfFIRNormalizedFreq` | How FIR cutoff frequency changes it, with the same setting |
 | `script_AVAR_effectOfIIROrder` | How IIR order changes the AVAR of the output (Fig. 1) |
 | `script_AVAR_effectOfIIRNormalizedFreq` | How IIR cutoff frequency changes it |
 | `script_AVAR_analyzeRWinFIRfilter` | MSE and AVAR of the error, FIR filter, random walk as the true signal |

@@ -1,5 +1,5 @@
 # Work queue: FIRandIIRfilters   (updated 2026-12-24)
-Next IDs: Q008 · S001 · W010 · D007 · T001 · B002 · L001 · R001
+Next IDs: Q008 · S001 · W011 · D010 · T001 · B002 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -18,44 +18,26 @@ Next IDs: Q008 · S001 · W010 · D007 · T001 · B002 · L001 · R001
 - **Shared functions**: the 12 `fcn_AVAR_` functions whose home is AllanVarianceClassLibrary. `fcn_AVAR_filterButterworth` is this repo's own.
 
 ## Priorities
-*As of: 2026-12-24 23:33*
+*As of: 2026-12-24 23:37*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The two FIR effect scripts and their saved figures show the same filter
-*Both scripts first design a low-pass filter, then overwrite it on the next line with a band-pass one. The saved figures are from January 2024, before that line was added.*
-- **Status:** Waiting
+### #1 Each saved figure is matched to the script and settings that make it
+*Two of the figures were compared number by number with their scripts and are equal. The others are from January 2024, and most of their scripts changed on 2026-12-14.*
+- **Status:** Now
 - **Goal:** G1
-- **What:** Settle which filter is meant in `Functions/script_AVAR_effectOfFIROrder.m:58-59` and `Functions/script_AVAR_effectOfFIRNormalizedFreq.m:60-61`. In the first, the cutoff of 0.02 set on line 18 has no effect any more.
-- **Why:** Running the scripts today does not give the figures `fir_effectOfOrder` and `fir_effectOfNormalizedFreq` in `Images/`.
-- **How:** Commit fa66e83 (2026-12-14) added the band-pass lines. After the answer, keep one design per script, or a switch at the top; the README's script table follows.
-- **Then:** Claude edits the scripts; Sean looks at the new figures.
-- **Next by:** Sean
-- **Next:** Answer Q004.
-- **Sean's part:** Light: one answer, then a look at two figures
-- **Duration:** Claude 10 min, Sean 5 min
-- **Can start:** when Q004 is answered
-- **Waits on:** Q004
-- **As of:** 2026-12-24 23:33
-- **ID:** W001
+- **What:** For each remaining `.fig` in `Images/`, run its script and compare the curves; list which figures are equal and which are out of date.
+- **Why:** Sean's group uses the figures for papers, so a figure must be one that the code still gives.
+- **How:** The random seed is fixed, so equal means equal to rounding error, as for `fir_effectOfOrder` and `fir_effectOfNormalizedFreq`. Expected to differ: `iir_avarEquiFIR` (its thick curve was the lower bound), and the IIR order and cutoff figures of `script_AVAR_analyzeRWinIIRfilter.m`. The long scripts may take hours; time one repeat first.
+- **Then:** Sean says which out-of-date figures to make again.
+- **Next by:** Claude
+- **Next:** List each figure with the script that draws it, and time one repeat of the long scripts.
+- **Sean's part:** Light: decide on the out-of-date figures
+- **Duration:** not known until one repeat is timed
+- **Can start:** after the merge
+- **As of:** 2026-12-24 23:37
+- **ID:** W010
 
-### #2 The two Java crash logs are out of the repo
-*Two log files of about 0.75 MB each were committed with the code on 2026-12-14. A search found no user paths in them.*
-- **Status:** Waiting
-- **Goal:** G2
-- **What:** Remove `Functions/replay_pid20348.log` and `Functions/replay_pid20792.log`, and add `replay_pid*.log` to `.gitignore`.
-- **Why:** They are left over from a crash and no script uses them.
-- **How:** `git rm` in a commit Sean reviews.
-- **Then:** Sean merges.
-- **Next by:** Sean
-- **Next:** Answer Q006.
-- **Sean's part:** Light: one answer
-- **Duration:** Claude 5 min, Sean 1 min
-- **Can start:** when Q006 is answered
-- **Waits on:** Q006
-- **As of:** 2026-12-24 23:33
-- **ID:** W008
-
-### #3 The shared functions are corrected in their home and brought back here
+### #2 The shared functions are corrected in their home and brought back here
 *Tests here confirmed a wrong flicker-noise formula and three smaller problems in shared functions. They are not fixed here: the home repo does that.*
 - **Status:** Blocked
 - **Goal:** G3
@@ -76,9 +58,7 @@ Next IDs: Q008 · S001 · W010 · D007 · T001 · B002 · L001 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q004**: Which filter should the two scripts `script_AVAR_effectOfFIROrder.m` and `script_AVAR_effectOfFIRNormalizedFreq.m` use? Since 2026-12-14 a band-pass design overwrites the low-pass one, and the saved figures are older. (A) Both, chosen by a switch at the top, with low-pass as the start value, which matches the saved figures. (B) Band-pass only: the low-pass lines go, and the figures are made again. (C) Low-pass only: the band-pass lines were a trial and go (W001).
-- **Q006**: May Claude remove the two Java crash logs `replay_pid20348.log` and `replay_pid20792.log` from `Functions/` of FIRandIIRfilters? (A) Yes: removed in a commit Sean reviews, and `.gitignore` keeps new ones out. (B) No, keep them (W008).
-- **Q007**: Who uses FIRandIIRfilters now? The answer goes into the Purpose section of `CLAUDE.md` (it was the open part of Q001). (A) Sean's group, for papers on Allan variance. (B) Nobody at present: it is kept as the record of finished work. (C) Someone else: Sean names them.
+- none open. Waiting on Sean: the merge MRG1 of branch `claude/2026-12-24-kit-add` (kit setup, fixes, tests, new README).
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -109,10 +89,12 @@ Next IDs: Q008 · S001 · W010 · D007 · T001 · B002 · L001 · R001
 5. The header of `fcn_AVAR_avarFIR.m`, and 6. the error texts that do not match: shared functions, sent as W009.
 
 ## Finished (newest first)
-- 2026-12-24 W002 The IIR order study uses stable filters: bug confirmed (B001) and fixed. Commit: see git log, the one that closes B001.
-- 2026-12-24 W005 Each of the 13 functions has a test script; all 13 pass (same commit).
-- 2026-12-24 W007 Small slips in the scripts corrected; two went to the home repo as W009 (same commit).
-- 2026-12-24 W004 New README, written from the code; Sean reviews it with the merge (same commit).
-- 2026-12-24 W006 The six large figures stay in git; exceptions recorded in `style_exceptions.md` (D005).
+- 2026-12-24 W001 A switch in the two FIR effect scripts picks low-pass or band-pass (D007). With low-pass, both saved figures come out equal to rounding error. Commit: see git log.
+- 2026-12-24 W008 The two Java crash logs are removed (D008); `.gitignore` keeps new ones out (same commit).
+- 2026-12-24 W002 The IIR order study uses stable filters: bug confirmed (B001) and fixed (commit 7762f92).
+- 2026-12-24 W005 Each of the 13 functions has a test script; all 13 pass (commit 7762f92).
+- 2026-12-24 W007 Small slips in the scripts corrected; two went to the home repo as W009 (commit 7762f92).
+- 2026-12-24 W004 New README, written from the code; Sean reviews it with the merge (commit 7762f92).
+- 2026-12-24 W006 The six large figures stay in git; exceptions recorded in `style_exceptions.md` (D005, commit 7762f92).
 - 2026-12-24 W003 `fcn_AVAR_favar` gives wrong values for a list that starts above 2: confirmed here; its home repo is testing it (W009 brings a fix back).
 - 2026-12-24 Project set up from Claude_BrennanStarterKit (core, matlab).

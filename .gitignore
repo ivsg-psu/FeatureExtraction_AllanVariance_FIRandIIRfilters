@@ -31,6 +31,10 @@ codegen/
 # Octave session info
 octave-workspace
 
+# Java crash logs, written by MATLAB's Java when it crashes
+hs_err_pid*.log
+replay_pid*.log
+
 # Folders
 Utilities/
 

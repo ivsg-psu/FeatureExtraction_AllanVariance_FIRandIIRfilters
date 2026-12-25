@@ -43,3 +43,18 @@ Affects: style_exceptions.md, W006.
 The home of the shared `fcn_AVAR_` functions is AllanVarianceClassLibrary. They are not fixed here; confirmed problems go there as requests.  ← Q005
 Why: one home for shared code.
 Affects: CLAUDE.md (Related repos), W003, W009.
+
+## D007 · 2026-12-24 about 23:35 ET · Sean Brennan
+"(A) Both, by a switch": the two FIR effect scripts offer low-pass and band-pass, starting at low-pass.  ← Q004
+Why: low-pass matches the saved figures.
+Affects: script_AVAR_effectOfFIROrder.m, script_AVAR_effectOfFIRNormalizedFreq.m, W001.
+
+## D008 · 2026-12-24 about 23:35 ET · Sean Brennan
+"(A) Yes, remove them": the two Java crash logs leave the repo; .gitignore keeps new ones out.  ← Q006
+Why: no script uses them.
+Affects: Functions/, .gitignore, W008.
+
+## D009 · 2026-12-24 about 23:35 ET · Sean Brennan
+"(A) Sean's group, for papers": who uses this repo now.  ← Q007
+Why: it was the open part of Q001.
+Affects: CLAUDE.md (Purpose).

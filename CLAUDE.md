@@ -17,8 +17,8 @@
 
 ## Purpose
 MATLAB scripts and functions that use Allan variance (AVAR) to study FIR and IIR low-pass filters: how filter order and cutoff frequency change the AVAR of the output and of the error, how that compares with mean squared error (MSE), and which FIR order is "AVAR-equivalent" to a given IIR (Butterworth) filter. The input is simulated: a random walk or a constant, corrupted by noise. (from the Purpose lines of `Functions/script_AVAR_*.m`)
-Written by Satya Prasad, 2021 to 2024 (from the file headers); some figures are labelled "Plots for MECC" (from Functions/script_AVAR_analyzeRWinFIRfilter.m:374). Who uses it now: waiting on Sean (Q007).
-State: the code needs no other repo's files. All 13 test scripts pass (2026-12-24, R2025b). Of the 15 study scripts, Claude has run `script_AVAR_effectOfIIROrder.m` in full and three others in shortened copies; the rest have not been run.
+Written by Satya Prasad, 2021 to 2024 (from the file headers); some figures are labelled "Plots for MECC" (from Functions/script_AVAR_analyzeRWinFIRfilter.m:374). Used by Sean's group for papers on Allan variance (D009).
+State: the code needs no other repo's files. All 13 test scripts pass (2026-12-24, R2025b). Of the 15 study scripts, Claude has run three in full (`script_AVAR_effectOfIIROrder.m`, `..._effectOfFIROrder.m`, `..._effectOfFIRNormalizedFreq.m`) and three others in shortened copies; the rest have not been run.
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (the kit's start-up hook, installed on each computer, shows Claude the top of the handoff and the open work at session start).
@@ -34,7 +34,7 @@ State: the code needs no other repo's files. All 13 test scripts pass (2026-12-2
 - Toolboxes: Signal Processing (`fir1`, `butter`), Statistics and Machine Learning (`normrnd`, `icdf`) (from the calls in `Functions/`).
 
 ## Layout (only what differs from the profile's standard)
-- `Functions/`: 13 functions `fcn_AVAR_*` with their test scripts, and 15 study scripts `script_AVAR_*`, plus two Java crash logs `replay_pid*.log` (W008) (from the file list).
+- `Functions/`: 13 functions `fcn_AVAR_*` with their test scripts, and 15 study scripts `script_AVAR_*` (from the file list).
 - `Images/`: figures as `.eps` and `.fig` pairs, two system diagrams as `.eps` and `.svg`; `fir_*` and `iir_*` by filter type (from the file list).
 - `Data/`: only `README_DATA.md`, an unfilled template (from Data/README_DATA.md).
 - No root demo script, no `Installer/`, no `Utilities/` (from the file list).
@@ -69,5 +69,5 @@ State: the code needs no other repo's files. All 13 test scripts pass (2026-12-2
 - Every script starts with `clear all`, `close all`, `clc` (from Functions/script_AVAR_demonstrateAVAROfFIR.m:10-12): never run one in Sean's MATLAB.
 - Long runs, not timed: `script_AVAR_analyzeCONSTANTinFIRfilter.m` (1000 repeats of 450 filters, and an array of about 1.9 GB), `script_AVAR_findAVAREquiFIR2IIR_new.m` (100 orders times 500 repeats), `script_AVAR_analyzeRWinIIRfilter.m` (500 repeats).
 - High-order IIR filters: use `fcn_AVAR_filterButterworth`, never `[b,a] = butter(...)` with `filter`, which gave Inf from order 50 (B001).
-- The saved figures are from January 2024; 12 scripts changed or were added in commit fa66e83 (2026-12-14) without new figures. A figure may not match its script (W001).
+- The saved figures are from January 2024; 12 scripts changed or were added in commit fa66e83 (2026-12-14) without new figures. A figure may not match its script. Checked and equal: `fir_effectOfOrder.fig` and `fir_effectOfNormalizedFreq.fig`, with `flagUseBandPass = false` in their scripts (W001). The random seed is fixed, so a script and its figure can be compared number by number.
 - `fcn_AVAR_favar` must be given intervals that start at 1 (or 2); it does not refuse a later start, and then gives wrong values (W003, confirmed by a test).
