@@ -114,7 +114,7 @@ Not changed: names, inputs and outputs of functions; the 15 study scripts; the n
 
 ## Finished (newest first)
 - 2026-12-25 W014 The five study scripts not run before were run: three in full, two with 2 repeats and all repeats by a short calculation that gives the same numbers. Results: `Documents/Documentation_FIRandIIRfilters_studyResults.md`; two settings to decide on, Q013.
-- 2026-12-25 W009 The shared functions come from AllanVarianceClassLibrary, release AVAR_2026_12_25, which holds the corrections. Six functions were replaced; the old copies and their tests are in `Archive/` (D013), and gave the same results in every case used here. Left open there, not needed here: the check of "correlation time" accepts `[2;1]`.
+- 2026-12-25 W009 The shared functions come from AllanVarianceClassLibrary, release AVAR_2026_12_25b (first AVAR_2026_12_25), which holds the corrections. Six functions were replaced; the old copies and their tests are in `Archive/` (D013), and gave the same results in every case used here. The last open item, times such as `[2;1]`, is refused since AVAR_2026_12_25b.
 - 2026-12-25 W011 Nine figures made again (D010, D011): three with wrong values, six with the matching FIR filter found from the AVAR of the error. Every figure's script and settings are on the figure-check page.
 - 2026-12-25 W010 Each of the 21 saved figures is matched to its script and settings: `Documents/Documentation_FIRandIIRfilters_figureCheck.md`. What to do with the old ones is W011.
 - 2026-12-24 MRG1 merged by Sean: `main` is at 505e8eb (kit setup and the first batch).

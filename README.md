@@ -106,7 +106,7 @@ The Allan variance (AVAR) looks at how much the average of a signal changes from
 
 Listed in `dependencies.json`; `script_demo_FIRandIIRfilters` installs them:
 
-* [AllanVarianceClassLibrary](https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary), release `AVAR_2026_12_25` or later: the Allan variance of a signal (`fcn_AVAR_favar`), its confidence curves, and the formulas for white noise and a random walk.
+* [AllanVarianceClassLibrary](https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary), release `AVAR_2026_12_25b` or later: the Allan variance of a signal (`fcn_AVAR_favar`), its confidence curves, and the formulas for white noise and a random walk.
 * [DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools): used by the installer and by the library above.
 
 [Back to top](#featureextraction_allanvariance_firandiirfilters)
@@ -214,7 +214,7 @@ A test that ends without an error has passed. Problems that are known but not fi
 
 * Some figures in `/Images` were made with other settings than the scripts have now. `Documents/Documentation_FIRandIIRfilters_figureCheck.md` lists the script and the settings of each figure.
 * The formulas treat a random walk as continuous. For sampled data they are too low at very short intervals: by a third at 1 sample, by about 3 percent at 4 samples, by less than 1 percent from 8 samples on.
-* Give `fcn_AVAR_favar` 2^p+1 points. With another number of points it cuts the data, and it also replaces your list of intervals with its own.
+* Give `fcn_AVAR_favar` 2^p+1 points. With another number of points it cuts the data, and it gives NaN for intervals that are then too long.
 
 [Back to top](#featureextraction_allanvariance_firandiirfilters)
 

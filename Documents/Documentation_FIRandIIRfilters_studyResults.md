@@ -2,6 +2,8 @@
 
 **Status:** run on the night of 2026-12-25 by Claude, unattended (W014), with AllanVarianceClassLibrary AVAR_2026_12_25. Not yet seen by Sean. The study scripts were not changed.
 
+The next release, AVAR_2026_12_25b, came out after these runs. It cannot change the results, so nothing was run again: it differs only for data that is not 2^p+1 points long, for intervals that are too long, and for times that do not increase, and no script here has any of these. Two saved figures, the three demos and all 10 tests gave the same with it.
+
 ## Review now
 
 1. Section 2: two settings of `script_AVAR_analyzeRWinFIRfilter.m` look wrong (Q013, in `Documents/Claude/work_queue.md`).
