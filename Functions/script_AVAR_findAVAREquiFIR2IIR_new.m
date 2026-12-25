@@ -12,6 +12,11 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_AVAR_findAVAREquiFIR2IIR_new
 %   % * The header names this file and says what it does
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_AVAR_findAVAREquiFIR2IIR_new
+%   % * Uses AVAR of the error, as the other AVAR-equivalent scripts do; it
+%   %   used AVAR of the output
 
 %% Prepare the workspace
 clear all %#ok<CLALL>
@@ -80,7 +85,7 @@ for index_fir = 1:number_of_fir_filters
     
     % Calculated Allan Variance
     matrix_AVAR(:,index_fir) = fcn_AVAR_avarFIR(power_spectral_density,random_walk_coefficient,...
-        list_of_correlation_intervals,filter_order,filter_weights,sampling_interval,0);
+        list_of_correlation_intervals,filter_order,filter_weights',sampling_interval,1);
 end % NOTE: END FOR loop 'number_of_FIR_filters'
 estimated_MSE = estimated_MSE/number_of_iterations;
 
@@ -101,7 +106,7 @@ xticklabels(cellstr(num2str(xt(:),'2^{%d}')))
 set(gca,'YScale','log','FontSize',13)
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
 xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
-ylim([10^-4.5 1e0])
+ylim([10^-7 1e0])
 xlim([0 p-3])
 
 %% Estimate AVAR relative distance

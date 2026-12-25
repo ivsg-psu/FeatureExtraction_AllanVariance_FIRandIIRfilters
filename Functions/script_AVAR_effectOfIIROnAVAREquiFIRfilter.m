@@ -11,6 +11,10 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_AVAR_effectOfIIROnAVAREquiFIRfilter
 %   % * The thick IIR curve is the estimated AVAR; it was its lower bound
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_AVAR_effectOfIIROnAVAREquiFIRfilter
+%   % * Taller figure: the letters (a), (b), (c) were cut off at the top
 
 %% Prepare the workspace
 clear all %#ok<CLALL>
@@ -38,7 +42,7 @@ confidence_coefficient  = 0.95;
 %% Plot the results
 figure(01)
 clf
-width = 1460; height = 448; right = 100; bottom = 100;
+width = 1460; height = 485; right = 100; bottom = 100;
 set(gcf, 'position', [right, bottom, width, height])
 for index_plot = 1:3
 % IIR filter parameters

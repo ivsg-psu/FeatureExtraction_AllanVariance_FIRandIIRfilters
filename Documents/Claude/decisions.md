@@ -58,3 +58,13 @@ Affects: Functions/, .gitignore, W008.
 "(A) Sean's group, for papers": who uses this repo now.  ← Q007
 Why: it was the open part of Q001.
 Affects: CLAUDE.md (Purpose).
+
+## D010 · 2026-12-25 about 00:18 ET · Sean Brennan
+"(A) Yes, January settings": the three saved figures with wrong values are made again with the settings of January 2024 and the errors corrected.  ← Q008
+Why: so they fit the other saved figures.
+Affects: Images/ (fir_type1AreaOfAVARplusSignalEg2, iir_type1ConstantMSE, iir_type1AreaOfAVARvsMSE), W011.
+
+## D011 · 2026-12-25 about 00:18 ET · Sean Brennan
+"(A) The error": the papers find the matching ("AVAR-equivalent") FIR filter from the Allan variance of the error, as the present scripts do.  ← Q009
+Why: not given.
+Affects: the six AVAR-equivalent figures, script_AVAR_findAVAREquiFIR2IIR_new.m, W011.
