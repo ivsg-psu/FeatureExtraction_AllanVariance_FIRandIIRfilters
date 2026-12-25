@@ -1,12 +1,11 @@
-# Handoff — 2026-12-25 00:34 ET
-Was doing: W010 and W011, finished: all 21 saved figures are matched to their scripts, and nine were made again with Sean's yes (D010, D011).
-Branch: claude/2026-12-25-figure-check, pushed (commits: see git log). One merge, MRG2.
+# Handoff — 2026-12-25 01:25 ET
+Was doing: the unattended work of the night (Sean's request through the Kit): W012 template v1.10, W013 three draft demos, W009 the released library in place of the local copies, W014 the study scripts. All done.
+Branch: claude/2026-12-25-figure-check, pushed (commits: see git log). It holds W010 to W014 and W009; ONE merge, MRG2, which waits until Sean is back.
 Files touched (uncommitted): none
 Running now: nothing
-Next step: after Sean's merge, nothing that Claude can start alone: W009 waits on a release of AllanVarianceClassLibrary. Ask Sean for the next goal or task.
-Open questions: none
-Waiting on the user: a look at the nine new figures (Documentation_FIRandIIRfilters_figureCheck.md), then the merge MRG2
-Waiting on another repo: AllanVarianceClassLibrary, REQ_FIRandIIRfilters_W009 (fixes finished on its branch, not released yet)
-Gotchas found this session: paper texts may still quote the old matching orders 17, 118 and 182; the new ones are 23, 226 and 352
-Commit message ready: none
+Next step: when Sean is back, go through "Set aside for Sean" in work_queue.md: the merge MRG2, nine new figures, three draft demos, the results page, Q012, Q013. Ask Q012 and Q013 as clickable questions.
+Open questions: Q012 (bitmap or vector .eps), Q013 (two settings of script_AVAR_analyzeRWinFIRfilter.m)
+Waiting on the user: the list above
+Gotchas found this session: a .fig file loses a line's transparency; run script_demo_FIRandIIRfilters first in every MATLAB session, since the library is on the path only then
+Commit message ready: Project_FIRandIIRfilters\commits\FIRandIIRfilters\merge_message_MRG2.txt (the merge message for the whole branch)
 Context not carried over: none

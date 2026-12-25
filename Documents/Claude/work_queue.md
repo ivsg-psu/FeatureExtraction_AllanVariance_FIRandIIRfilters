@@ -1,5 +1,5 @@
 # Work queue: FIRandIIRfilters   (updated 2026-12-25)
-Next IDs: Q013 · S001 · W015 · D014 · T001 · B002 · L001 · R001
+Next IDs: Q014 · S001 · W015 · D014 · T001 · B002 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -18,7 +18,7 @@ Next IDs: Q013 · S001 · W015 · D014 · T001 · B002 · L001 · R001
 - **The library**: AllanVarianceClassLibrary, installed into `Utilities/` by the demo script.
 
 ## Priorities
-*As of: 2026-12-25 01:06*
+*As of: 2026-12-25 01:25*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The repo follows the IVSG template v1.10
@@ -55,33 +55,19 @@ Next IDs: Q013 · S001 · W015 · D014 · T001 · B002 · L001 · R001
 - **As of:** 2026-12-25 01:06
 - **ID:** W013
 
-### #3 The study scripts that were never run in full are run once
-*Four scripts have not been run as they are: `script_AVAR_analyzeRWinFIRfilter.m`, `..._EG.m`, `script_AVAR_findAVAREquiFIR2IIR_MSE.m`, `..._new.m`; `script_AVAR_analyzeCONSTANTinFIRfilter.m` only shortened.*
-- **Status:** Now
-- **Goal:** G1
-- **What:** A short version of each, an estimate of the full time, then one full run where it is under 6 hours, with the numbers saved.
-- **Why:** A script that was never run may stop with an error, or give a figure nobody has checked.
-- **How:** Rules and results in `Documents/Claude/long_runs.md`.
-- **Then:** Sean looks at the results page.
-- **Next by:** Claude
-- **Next:** Short versions, with the released library.
-- **Sean's part:** Unattended
-- **Duration:** not known until the short versions have run
-- **Can start:** now
-- **As of:** 2026-12-25 01:06
-- **ID:** W014
-
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - **Q012**: Which files should papers use for `iir_avarEquiFIR` and `iir_avarEquiFIReg1` to `eg3`? Their new `.eps` files are bitmaps at 150 dots per inch, because `.eps` has no transparency. (A) The vector `.eps` files (`..._vector.eps`, plain greys) replace the bitmap ones under the old names; the `..._vector.pdf` files stay beside them. (B) Only the `.pdf` files; the bitmap `.eps` files stay. (C) The bitmap `.eps` files are good enough; the vector files go. Until then both kinds are kept.
+- **Q013**: What should happen to two settings of `script_AVAR_analyzeRWinFIRfilter.m` that came in on 2026-12-14? First, `index_freq = 5` (figures 4 and 104) now picks cutoff 0.4, since the list of cutoffs got shorter; the orders marked there, 3, 32 and 548, belong to cutoff 0.1 (best order 32), while at 0.4 the best order is 8. Second, `number_of_iterations = 1`, so the "mean squared error" curves are single squared errors and jump up and down. (A) Correct both: pick the cutoff by its value, 0.1, and go back to 500 repeats, calculated at the plotted time steps only, so that it stays short. (B) Correct only the cutoff. (C) Leave the script: it is a trial, and the saved figures come from the settings of January 2024.
 
 ### Set aside for Sean (unattended work of 2026-12-25)
 1. The merge MRG2 of branch `claude/2026-12-25-figure-check`: it holds the nine figures and the night's work. It waits until Sean is back.
 2. A look at the nine new figures: `Documents/Documentation_FIRandIIRfilters_figureCheck.md`.
 3. A look at the three draft demos: run `script_demo_FIRandIIRfilters`, then the menu.
-4. Q012, above.
+4. The results of the study scripts: `Documents/Documentation_FIRandIIRfilters_studyResults.md`.
+5. Q012 and Q013, above.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -127,6 +113,7 @@ Not changed: names, inputs and outputs of functions; the 15 study scripts; the n
 5. The header of `fcn_AVAR_avarFIR.m`, and 6. the error texts that do not match: shared functions, sent as W009.
 
 ## Finished (newest first)
+- 2026-12-25 W014 The five study scripts not run before were run: three in full, two with 2 repeats and all repeats by a short calculation that gives the same numbers. Results: `Documents/Documentation_FIRandIIRfilters_studyResults.md`; two settings to decide on, Q013.
 - 2026-12-25 W009 The shared functions come from AllanVarianceClassLibrary, release AVAR_2026_12_25, which holds the corrections. Six functions were replaced; the old copies and their tests are in `Archive/` (D013), and gave the same results in every case used here. Left open there, not needed here: the check of "correlation time" accepts `[2;1]`.
 - 2026-12-25 W011 Nine figures made again (D010, D011): three with wrong values, six with the matching FIR filter found from the AVAR of the error. Every figure's script and settings are on the figure-check page.
 - 2026-12-25 W010 Each of the 21 saved figures is matched to its script and settings: `Documents/Documentation_FIRandIIRfilters_figureCheck.md`. What to do with the old ones is W011.
