@@ -6,6 +6,12 @@
 % This script was written on 2023_12_06 by Satya Prasad
 % Questions or comments? szm888@psu.edu
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_AVAR_effectOfIIROrder
+%   % * Filter with fcn_AVAR_filterButterworth: orders 50 and up gave Inf
+
 %% Prepare the workspace
 clear all %#ok<CLALL>
 close all
@@ -66,9 +72,9 @@ for index_order = 1:number_of_IIR_filters
     random_walk  = random_walk - random_walk(iir_filter_order+1);
     input_signal = random_walk + white_noise;
     
-    [iir_filter_num,iir_filter_den] = butter(iir_filter_order,normalized_cutoff_frequency);
-    
-    iir_filter_output = filter(iir_filter_num,iir_filter_den,input_signal);
+    % Not butter and filter with coefficients: unstable from order 50 (B001)
+    iir_filter_output = fcn_AVAR_filterButterworth(iir_filter_order,...
+                        normalized_cutoff_frequency,input_signal);
     iir_filter_output = iir_filter_output(iir_filter_order+1:end);
     
     %% Estimate AVAR of output of IIR filter

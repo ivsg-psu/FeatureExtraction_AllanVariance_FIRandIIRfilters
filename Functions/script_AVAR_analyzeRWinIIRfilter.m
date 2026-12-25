@@ -6,6 +6,12 @@
 % Author:  Satya Prasad
 % Created: 2024/01/04
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_AVAR_analyzeRWinIIRfilter
+%   % * Filter with fcn_AVAR_filterButterworth, accurate at every order used
+
 %% Prepare the workspace
 clear all %#ok<CLALL>
 close all
@@ -60,8 +66,8 @@ for i = 1:number_of_iir_filter_orders
     for j = 1:number_of_normalized_cutoff_frequencies
         normalized_cutoff_frequency = list_of_normalized_cutoff_frequencies(j);
         % Design IIR filter and Filter the input signal
-        [iir_filter_num,iir_filter_den] = butter(iir_filter_order,normalized_cutoff_frequency);
-        filtered_output = filter(iir_filter_num,iir_filter_den,...
+        % (not with coefficients: orders 9 and 10 at cutoff 0.02 were inaccurate, B001)
+        filtered_output = fcn_AVAR_filterButterworth(iir_filter_order,normalized_cutoff_frequency,...
                                  input_signal(end-number_of_time_steps-iir_filter_order+1:end));
         filtered_output = filtered_output(iir_filter_order+1:end);
         actual_error    = random_walk(end-number_of_time_steps+1:end)-filtered_output;

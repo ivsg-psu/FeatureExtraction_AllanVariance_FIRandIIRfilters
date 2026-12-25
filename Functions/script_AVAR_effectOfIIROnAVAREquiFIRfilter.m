@@ -6,6 +6,12 @@
 % Author:  Satya Prasad
 % Created: 2024/01/05
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_AVAR_effectOfIIROnAVAREquiFIRfilter
+%   % * The thick IIR curve is the estimated AVAR; it was its lower bound
+
 %% Prepare the workspace
 clear all %#ok<CLALL>
 close all
@@ -107,7 +113,7 @@ for i = 1:number_of_FIR_filters
         subplot(1,3,index_plot)
         hold on
         grid on
-        plot(list_of_correlation_intervals,lb_estimated_avar,'Color',[0 0 0 0.2],'Linewidth',7)
+        plot(list_of_correlation_intervals,estimated_avar_output,'Color',[0 0 0 0.2],'Linewidth',7)
         legend_cell{i} = ['IIR: $M =$ ' num2str(iir_filter_order) ', $\omega_{n} =$ ' num2str(iir_cutoff_freq)];
     end
     plot(list_of_correlation_intervals,calculated_avar,'Color',custom_color_map(i,:),...

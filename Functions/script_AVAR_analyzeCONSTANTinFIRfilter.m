@@ -1,10 +1,18 @@
 %%%%%%%%%%%%%%%%% script_AVAR_analyzeCONSTANTinFIRfilter.m %%%%%%%%%%%%%%%%
 %% Purpose:
-%   The purpose of this script is to analyze FIR filter with Random Walk
-%   input corrupted by White Noise using Allan Variance and MSE
+%   The purpose of this script is to analyze FIR filter with a Constant
+%   input corrupted by Random Walk and White Noise using Allan Variance and
+%   MSE
 %
 % Author:  Satya Prasad
 % Created: 2024/01/02
+
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_AVAR_analyzeCONSTANTinFIRfilter
+%   % * The area curve uses index_freq in both terms; one was fixed at 1
+%   % * The purpose names the input the script uses, a constant
 
 %% Prepare the workspace
 clear all %#ok<CLALL>
@@ -173,7 +181,7 @@ subplot(1,2,1)
 hold on
 grid on
 plot(list_of_fir_filter_orders,...
-     0.5*sum(calculated_AVAR(1:end-1,:,index_freq)+calculated_AVAR(2:end,:,1),1),...
+     0.5*sum(calculated_AVAR(1:end-1,:,index_freq)+calculated_AVAR(2:end,:,index_freq),1),...
      'k','Linewidth',1.2)
 xline(3,'--','Color',[0.8500 0.3250 0.0980],'Linewidth',1.2)
 xline(80,'b','Linewidth',1.2)

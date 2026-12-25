@@ -13,12 +13,12 @@
 ## Git
 - GitHub: ivsg-psu/FeatureExtraction_AllanVariance_FIRandIIRfilters
 - **Git mode: branch mode**   <!-- "branch mode" (default: Claude commits and pushes only claude/… branches; the repo owner merges into main) or "owner commits" (opt-out: Claude never commits). The two modes differ in .claude/settings.json. To switch modes, the repo owner runs the kit's update_repo_kit.ps1 -GitMode branch (or owner): it changes this line and the settings together, keeping the repo's own rules. Details: skill git-workflow. -->
-- File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) No `LargeData/` folder yet. Six tracked `.fig` files in `Images/` are already over 20 MB (W006).
+- File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) No `LargeData/` folder yet. Six tracked `.fig` files in `Images/` over 20 MB are approved exceptions (D005).
 
 ## Purpose
 MATLAB scripts and functions that use Allan variance (AVAR) to study FIR and IIR low-pass filters: how filter order and cutoff frequency change the AVAR of the output and of the error, how that compares with mean squared error (MSE), and which FIR order is "AVAR-equivalent" to a given IIR (Butterworth) filter. The input is simulated: a random walk or a constant, corrupted by noise. (from the Purpose lines of `Functions/script_AVAR_*.m`)
-Written by Satya Prasad, 2021 to 2024 (from the file headers); some figures are labelled "Plots for MECC" (from Functions/script_AVAR_analyzeRWinFIRfilter.m:374). Who uses it now: waiting on Sean (Q001).
-State: the code is here and needs no other repo's files, but nothing has been run by Claude. `README.md` describes a different repo, BreakDataIntoLaps (W004): do not use it to learn this one.
+Written by Satya Prasad, 2021 to 2024 (from the file headers); some figures are labelled "Plots for MECC" (from Functions/script_AVAR_analyzeRWinFIRfilter.m:374). Who uses it now: waiting on Sean (Q007).
+State: the code needs no other repo's files. All 13 test scripts pass (2026-12-24, R2025b). Of the 15 study scripts, Claude has run `script_AVAR_effectOfIIROrder.m` in full and three others in shortened copies; the rest have not been run.
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (the kit's start-up hook, installed on each computer, shows Claude the top of the handoff and the open work at session start).
@@ -29,18 +29,18 @@ State: the code is here and needs no other repo's files, but nothing has been ru
 ## Commands
 - Demo: none at the repo root. Each `Functions/script_AVAR_*.m` runs on its own with `Functions/` as the current folder or on the path; no script sets the path (from a search for `addpath` in all `.m` files: none). `script_AVAR_demonstrateAVAROfFIR.m` and `script_AVAR_demonstrateAVAROfIIR.m` introduce the two filter types (from their Purpose lines).
 - Shortest scripts, by their loops (not timed): `script_AVAR_effectOf*Order.m` and `script_AVAR_effectOf*NormalizedFreq.m`, one signal per curve.
-- Full test suite: none, the repo has no test scripts (W005).
+- Tests: one `Functions/script_test_fcn_AVAR_*.m` per function, 13 in all, a few seconds together. There is no single command for all of them; run each by name, with `Functions/` on the path. Known problems of shared functions are in their "Fail conditions" sections (W009).
 - Rebuild or batch command: none; the scripts only draw figures, they save nothing.
 - Toolboxes: Signal Processing (`fir1`, `butter`), Statistics and Machine Learning (`normrnd`, `icdf`) (from the calls in `Functions/`).
 
 ## Layout (only what differs from the profile's standard)
-- `Functions/`: 12 functions `fcn_AVAR_*` and 15 study scripts `script_AVAR_*`, plus two Java crash logs `replay_pid*.log` (W008) (from the file list).
+- `Functions/`: 13 functions `fcn_AVAR_*` with their test scripts, and 15 study scripts `script_AVAR_*`, plus two Java crash logs `replay_pid*.log` (W008) (from the file list).
 - `Images/`: figures as `.eps` and `.fig` pairs, two system diagrams as `.eps` and `.svg`; `fir_*` and `iir_*` by filter type (from the file list).
 - `Data/`: only `README_DATA.md`, an unfilled template (from Data/README_DATA.md).
 - No root demo script, no `Installer/`, no `Utilities/` (from the file list).
 
 ## Single sources ("one list in one place")
-- Input types and their checks: `Functions/fcn_AVAR_checkInputsToFunctions.m`. The callers repeat its error texts inside `assert`, so a changed text must change there too (W007).
+- Input types and their checks: `Functions/fcn_AVAR_checkInputsToFunctions.m`. The callers repeat its error texts inside `assert`, so a changed text must change there too (W009).
 - Noise and sampling values are NOT in one place: each script sets its own, and they differ between scripts (from Functions/script_AVAR_analyzeRWinFIRfilter.m:39-40 and script_AVAR_analyzeRWinFIRfilter_EG.m:39-40).
 
 ## Conventions for this repo
@@ -52,8 +52,9 @@ State: the code is here and needs no other repo's files, but nothing has been ru
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
 - No code dependency: every `fcn_AVAR_*` called here is in `Functions/` (from a search of all calls).
-- AllanVarianceClassLibrary, FAVAR, MAFilter (sibling repos, not read from here): probably the origin of the copied `fcn_AVAR_*` functions. The headers name `fcn_AVAR_avarMA`, `fcn_AVAR_avar` and test scripts that are not in this repo (from Functions/fcn_AVAR_avarFIR.m:5, 32 and fcn_AVAR_favar.m:24-25). Which repo is the home: waiting on Sean (Q005). Until then, change no shared function here.
-- FeatureExtraction_DataClean_BreakDataIntoLaps: this repo began as a copy of it; its code was removed in commit 269db7a, its README was not (from git log).
+- AllanVarianceClassLibrary: the home of the 12 shared `fcn_AVAR_*` functions (D006). Never fix a shared function here: send a request. Only `fcn_AVAR_filterButterworth.m` is this repo's own. Whether the copies here are the same as the home's is not checked; that repo is not read from here.
+- FAVAR, MAFilter: sibling repos on the same subject (not read from here).
+- FeatureExtraction_DataClean_BreakDataIntoLaps: this repo began as a copy of it; its code was removed in commit 269db7a (from git log).
 
 ## Glossary
 - AVAR: Allan variance. FAVAR: the fast, recursive way to compute it, for intervals 1, 2, 4, 8 … (from Functions/fcn_AVAR_favar.m:3-7).
@@ -66,6 +67,7 @@ State: the code is here and needs no other repo's files, but nothing has been ru
 ## Gotchas
 - Files changed by running: none found. A search of all `.m` files for calls that save, write, delete, download or change the path found nothing; the figures in `Images/` were saved by hand or by code not kept here.
 - Every script starts with `clear all`, `close all`, `clc` (from Functions/script_AVAR_demonstrateAVAROfFIR.m:10-12): never run one in Sean's MATLAB.
-- Long runs, not timed: `script_AVAR_analyzeCONSTANTinFIRfilter.m` (1000 repeats of 450 filters, and an array of about 1.9 GB, :18, :45), `script_AVAR_findAVAREquiFIR2IIR_new.m` (100 orders times 500 repeats, :18-19), `script_AVAR_analyzeRWinIIRfilter.m` (500 repeats, :18).
+- Long runs, not timed: `script_AVAR_analyzeCONSTANTinFIRfilter.m` (1000 repeats of 450 filters, and an array of about 1.9 GB), `script_AVAR_findAVAREquiFIR2IIR_new.m` (100 orders times 500 repeats), `script_AVAR_analyzeRWinIIRfilter.m` (500 repeats).
+- High-order IIR filters: use `fcn_AVAR_filterButterworth`, never `[b,a] = butter(...)` with `filter`, which gave Inf from order 50 (B001).
 - The saved figures are from January 2024; 12 scripts changed or were added in commit fa66e83 (2026-12-14) without new figures. A figure may not match its script (W001).
-- `fcn_AVAR_favar` must be given intervals that start at 1 (or 2); it does not refuse a later start (W003, from reading).
+- `fcn_AVAR_favar` must be given intervals that start at 1 (or 2); it does not refuse a later start, and then gives wrong values (W003, confirmed by a test).
