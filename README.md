@@ -78,7 +78,7 @@ The Allan variance (AVAR) looks at how much the average of a signal changes from
    script_demo_FIRandIIRfilters
    ```
 
-   It installs the libraries listed in `dependencies.json`, if there are any, puts the repo's folders on the MATLAB path, and opens a menu of demos.
+   It installs the libraries this repo needs into a folder `Utilities` (the first time, this needs an internet connection), puts all folders on the MATLAB path, and opens a menu of demos. Run it once in each MATLAB session, also before the study scripts and the tests.
 
 4. Confirm it works: click a demo in the menu (or type its number). It plays as panels, with buttons along the bottom to step back and forward, pause, change speed, and close.
 
@@ -93,6 +93,7 @@ The Allan variance (AVAR) looks at how much the average of a signal changes from
 
 ### Directories
 
+* `/Archive`: old copies of functions that now come from a library. Not on the MATLAB path.
 * `/DemoScripts`: short demos, run from the menu of `script_demo_FIRandIIRfilters`.
 * `/Functions`: all functions, their test scripts, and the study scripts.
 * `/Images`: the figures, as `.fig` (opens in MATLAB) and `.eps` (for papers), and the pictures used in the documents.
@@ -103,7 +104,10 @@ The Allan variance (AVAR) looks at how much the average of a signal changes from
 
 ### Dependencies
 
-None on other repos. The `fcn_AVAR_` functions are shared with the other Allan variance repos of the group; their home is `AllanVarianceClassLibrary`.
+Listed in `dependencies.json`; `script_demo_FIRandIIRfilters` installs them:
+
+* [AllanVarianceClassLibrary](https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary), release `AVAR_2026_12_25` or later: the Allan variance of a signal (`fcn_AVAR_favar`), its confidence curves, and the formulas for white noise and a random walk.
+* [DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools): used by the installer and by the library above.
 
 [Back to top](#featureextraction_allanvariance_firandiirfilters)
 
@@ -116,13 +120,15 @@ Type `help` and the function's name in MATLAB to see its inputs and outputs, for
 
 ### Core Functions
 
+Functions marked *library* come from AllanVarianceClassLibrary.
+
 | Function | What it does |
 |---|---|
-| `fcn_AVAR_favar` | Allan variance of a signal, with a fast method for intervals of 1, 2, 4, 8 ... samples |
+| `fcn_AVAR_favar` (*library*) | Allan variance of a signal, with a fast method for intervals of 1, 2, 4, 8 ... samples |
 | `fcn_AVAR_avarFIR` | Allan variance of the output or the error of an FIR filter, calculated from its weights without simulation |
 | `fcn_AVAR_filterButterworth` | Filters a signal with a Butterworth (IIR) filter; stays accurate at high orders |
 | `fcn_AVAR_mseMA` | Mean squared error of a moving average filter, calculated |
-| `fcn_AVAR_avarEmpiricalConfidenceCurves` | Allan variance of a signal with its lower and upper confidence curves |
+| `fcn_AVAR_avarEmpiricalConfidenceCurves` (*library*) | Allan variance of a signal with its lower and upper confidence curves |
 
 ### Basic Support Functions
 
@@ -130,12 +136,12 @@ Type `help` and the function's name in MATLAB to see its inputs and outputs, for
 |---|---|
 | `fcn_AVAR_generateWhiteNoise` | Simulates white noise |
 | `fcn_AVAR_generateRandomWalk` | Simulates a random walk |
-| `fcn_AVAR_avarWhiteNoise` | Allan variance of white noise, from its formula |
-| `fcn_AVAR_avarRandomWalk` | Allan variance of a random walk, from its formula |
+| `fcn_AVAR_avarWhiteNoise` (*library*) | Allan variance of white noise, from its formula |
+| `fcn_AVAR_avarRandomWalk` (*library*) | Allan variance of a random walk, from its formula |
 | `fcn_AVAR_RDeltaWhiteNoise` | Autocorrelation used by `fcn_AVAR_avarFIR`, for white noise |
 | `fcn_AVAR_RDeltaRandomWalk` | Autocorrelation used by `fcn_AVAR_avarFIR`, for a random walk |
-| `fcn_AVAR_empiricalDOFofAVARofNoise` | Degrees of freedom of an Allan variance estimate, used for the confidence curves |
-| `fcn_AVAR_checkInputsToFunctions` | Checks the inputs of the other functions |
+| `fcn_AVAR_empiricalDOFofAVARofNoise` (*library*) | Degrees of freedom of an Allan variance estimate, used for the confidence curves |
+| `fcn_AVAR_checkInputsToFunctions` (*library*) | Checks the inputs of the other functions |
 | `fcn_FIRandIIRfilters_demoPanels` | Plays a demo as panels, with buttons to step through it |
 | `fcn_FIRandIIRfilters_demoMenu` | The menu of demos |
 | `fcn_FIRandIIRfilters_demoIcon` | Draws the icons on the buttons of the two functions above |
@@ -192,7 +198,7 @@ These made the figures in `/Images`. Start with the first two. The scripts marke
 
 ### Tests
 
-Each function has a test script beside it, named `script_test_` and the function's name. For example:
+Each function in `/Functions` has a test script beside it, named `script_test_` and the function's name. For example:
 
 ```matlab
 script_test_fcn_AVAR_avarFIR
@@ -208,8 +214,7 @@ A test that ends without an error has passed. Problems that are known but not fi
 
 * Some figures in `/Images` were made with other settings than the scripts have now. `Documents/Documentation_FIRandIIRfilters_figureCheck.md` lists the script and the settings of each figure.
 * The formulas treat a random walk as continuous. For sampled data they are too low at very short intervals: by a third at 1 sample, by about 3 percent at 4 samples, by less than 1 percent from 8 samples on.
-* Give `fcn_AVAR_favar` a list of intervals that starts at 1. A list that starts at 4 or more gives wrong values without a warning.
-* `fcn_AVAR_empiricalDOFofAVARofNoise` gives a wrong value for flicker noise (`'fn'`) at an interval of 1. No script here uses it.
+* Give `fcn_AVAR_favar` 2^p+1 points. With another number of points it cuts the data, and it also replaces your list of intervals with its own.
 
 [Back to top](#featureextraction_allanvariance_firandiirfilters)
 

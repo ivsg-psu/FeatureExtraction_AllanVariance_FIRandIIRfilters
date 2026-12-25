@@ -18,7 +18,7 @@
 ## Purpose
 MATLAB scripts and functions that use Allan variance (AVAR) to study FIR and IIR low-pass filters: how filter order and cutoff frequency change the AVAR of the output and of the error, how that compares with mean squared error (MSE), and which FIR order is "AVAR-equivalent" to a given IIR (Butterworth) filter. The input is simulated: a random walk or a constant, corrupted by noise. (from the Purpose lines of `Functions/script_AVAR_*.m`)
 Written by Satya Prasad, 2021 to 2024 (from the file headers); some figures are labelled "Plots for MECC" (from Functions/script_AVAR_analyzeRWinFIRfilter.m:374). Used by Sean's group for papers on Allan variance (D009).
-State: the code needs no other repo's files. All 13 test scripts pass (2026-12-24, R2025b). Of the 15 study scripts, Claude has run seven in full (the four `script_AVAR_effectOf*Order.m` and `..._effectOf*NormalizedFreq.m`, both `script_AVAR_demonstrateAVAROf*.m`, `script_AVAR_findAVAREquiFIR2IIR.m`) and four in shortened or older-setting copies. Not run as scripts: `script_AVAR_analyzeRWinFIRfilter.m`, `..._EG.m`, `script_AVAR_findAVAREquiFIR2IIR_MSE.m`, `..._new.m`.
+State: needs AllanVarianceClassLibrary (release AVAR_2026_12_25) and DebugTools, installed into `Utilities/` by the demo script. All 10 test scripts pass (2026-12-25, R2025b). Of the 15 study scripts, Claude has run seven in full (the four `script_AVAR_effectOf*Order.m` and `..._effectOf*NormalizedFreq.m`, both `script_AVAR_demonstrateAVAROf*.m`, `script_AVAR_findAVAREquiFIR2IIR.m`) and four in shortened or older-setting copies. Not run as scripts: `script_AVAR_analyzeRWinFIRfilter.m`, `..._EG.m`, `script_AVAR_findAVAREquiFIR2IIR_MSE.m`, `..._new.m`.
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (the kit's start-up hook, installed on each computer, shows Claude the top of the handoff and the open work at session start).
@@ -27,37 +27,41 @@ State: the code needs no other repo's files. All 13 test scripts pass (2026-12-2
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-- Demo: none at the repo root. Each `Functions/script_AVAR_*.m` runs on its own with `Functions/` as the current folder or on the path; no script sets the path (from a search for `addpath` in all `.m` files: none). `script_AVAR_demonstrateAVAROfFIR.m` and `script_AVAR_demonstrateAVAROfIIR.m` introduce the two filter types (from their Purpose lines).
+- Demo: `script_demo_FIRandIIRfilters` at the repo root. It installs the libraries, sets the path and opens the demo menu; run it first in every MATLAB session, also before study scripts and tests. Hidden: `setenv('MATLABFLAG_FIRANDIIRFILTERS_DEMO_MENU_RESPONSES','1|2|3|q')` plays all three demos.
+- Study scripts: `Functions/script_AVAR_*.m`, each on its own. `script_AVAR_demonstrateAVAROfFIR.m` and `script_AVAR_demonstrateAVAROfIIR.m` introduce the two filter types (from their Purpose lines). Before a long one, read `Documents/Claude/long_runs.md`.
 - Shortest scripts, by their loops (not timed): `script_AVAR_effectOf*Order.m` and `script_AVAR_effectOf*NormalizedFreq.m`, one signal per curve.
-- Tests: one `Functions/script_test_fcn_AVAR_*.m` per function, 13 in all, a few seconds together. There is no single command for all of them; run each by name, with `Functions/` on the path. Known problems of shared functions are in their "Fail conditions" sections (W009).
+- Tests: one `Functions/script_test_fcn_*.m` per function, 10 in all: the 7 `fcn_AVAR_` ones take a few seconds together, the 3 of the demo menu and player about 2.5 minutes. There is no single command for all of them; run each by name, after the demo script has set the path.
 - Rebuild or batch command: none; the scripts only draw figures, they save nothing.
 - Toolboxes: Signal Processing (`fir1`, `butter`), Statistics and Machine Learning (`normrnd`, `icdf`) (from the calls in `Functions/`).
 
 ## Layout (only what differs from the profile's standard)
-- `Functions/`: 13 functions `fcn_AVAR_*` with their test scripts, and 15 study scripts `script_AVAR_*` (from the file list).
+- `Functions/`: 7 functions `fcn_AVAR_*` and 3 `fcn_FIRandIIRfilters_demo*` (the template's, renamed), with their test scripts, and 15 study scripts `script_AVAR_*` (from the file list).
+- `DemoScripts/`: three short demos; one explanation page each in `Documents/`.
+- `Archive/`: old copies of functions that now come from the library. Never on the path (D013).
 - `Images/`: figures as `.eps` and `.fig` pairs, two system diagrams as `.eps` and `.svg`; `fir_*` and `iir_*` by filter type (from the file list).
-- `Data/`: only `README_DATA.md`, an unfilled template (from Data/README_DATA.md).
-- No root demo script, no `Installer/`, no `Utilities/` (from the file list).
+- `Data/`: no data; all signals are simulated (from Data/README_DATA.md).
 
 ## Single sources ("one list in one place")
-- Input types and their checks: `Functions/fcn_AVAR_checkInputsToFunctions.m`. The callers repeat its error texts inside `assert`, so a changed text must change there too (W009).
+- Dependencies: `dependencies.json`. Demos in the menu: `demoList` in `script_demo_FIRandIIRfilters.m`.
+- Input types and their checks: the library's `fcn_AVAR_checkInputsToFunctions.m`. The functions here repeat its error texts inside `assert`: after a new library release, run the tests.
 - Noise and sampling values are NOT in one place: each script sets its own, and they differ between scripts (from Functions/script_AVAR_analyzeRWinFIRfilter.m:39-40 and script_AVAR_analyzeRWinFIRfilter_EG.m:39-40).
 
 ## Conventions for this repo
 - Units: signal in a generic `unit`; time in s; sampling frequency in Hz; power spectral density in unit^2 s; random walk coefficient in unit/sqrt(s); AVAR in unit^2 (from Functions/fcn_AVAR_avarFIR.m:14-19, 184). No spatial axes.
 - Correlation interval = number of samples; correlation time = interval times the sampling interval, in s (from Functions/script_AVAR_analyzeRWinFIRfilter.m:31-32).
 - Cutoff frequency is normalized: fc/(fs/2), between 0 and 1 (from Functions/script_AVAR_findAVAREquiFIR2IIR.m:33).
-- `fcn_AVAR_favar` takes 2^p+1 points and does not use the last one, so the scripts append a zero: `[signal; 0]` (from Functions/fcn_AVAR_favar.m:112 and script_AVAR_demonstrateAVAROfFIR.m:57).
+- `fcn_AVAR_favar` takes 2^p+1 points and does not use the last one, so the scripts append a zero: `[signal; 0]` (from the library's fcn_AVAR_favar.m and script_AVAR_demonstrateAVAROfFIR.m:57).
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- No code dependency: every `fcn_AVAR_*` called here is in `Functions/` (from a search of all calls).
-- AllanVarianceClassLibrary: the home of the 12 shared `fcn_AVAR_*` functions (D006). Never fix a shared function here: send a request. This repo's own to fix: `fcn_AVAR_filterButterworth.m`, and `fcn_AVAR_avarFIR.m` and `fcn_AVAR_RDeltaRandomWalk.m`, which are not in that library (its receipt for W009, 2026-12-24). Whether the copies here are the same as the home's is not checked; that repo is not read from here.
+- AllanVarianceClassLibrary: installed into `Utilities/`; six `fcn_AVAR_*` functions used here come from it. Never fix a library function here: send a request. The seven `fcn_AVAR_*` functions in `Functions/` are not in the library, so they are this repo's to fix (compared 2026-12-25, W009).
+- Errata_Tutorials_DebugTools: installed with it; no code here calls it.
+- Errata_MATLAB_Templates: the source of the demo script, installer and demo functions (template v1.10).
 - FAVAR, MAFilter: sibling repos on the same subject (not read from here).
 - FeatureExtraction_DataClean_BreakDataIntoLaps: this repo began as a copy of it; its code was removed in commit 269db7a (from git log).
 
 ## Glossary
-- AVAR: Allan variance. FAVAR: the fast, recursive way to compute it, for intervals 1, 2, 4, 8 … (from Functions/fcn_AVAR_favar.m:3-7).
+- AVAR: Allan variance. FAVAR: the fast, recursive way to compute it, for intervals 1, 2, 4, 8 … (from the library's fcn_AVAR_favar.m).
 - MSE: mean squared error. MA: moving average (from Functions/fcn_AVAR_mseMA.m).
 - Area of AVAR: the sum over neighbouring correlation intervals of the mean of their two AVAR values (from Functions/script_AVAR_analyzeRWinFIRfilter.m:152).
 - AVAR-equivalent FIR: the IIR impulse response cut at order p, with p large enough that the AVAR curve stops changing (from Functions/script_AVAR_demoAVAREquivalentFIR2IIR.m:147-180).
@@ -65,10 +69,11 @@ State: the code needs no other repo's files. All 13 test scripts pass (2026-12-2
 - `noise_model`: 0 AVAR of the output, 1 error with a random walk as true input, 2 error with a constant as true input (from Functions/fcn_AVAR_avarFIR.m:20-23).
 
 ## Gotchas
-- Files changed by running: none found. A search of all `.m` files for calls that save, write, delete, download or change the path found nothing; the figures in `Images/` were saved by hand or by code not kept here.
+- Files changed by running: `script_demo_FIRandIIRfilters` downloads into `Utilities/`, may update `Installer/fcn_DebugTools_autoInstallRepos.m`, and the menu writes `Data/answersSoFar_*.mat` (git-ignored). The study scripts save nothing; the figures in `Images/` were saved by hand or by Claude's helper scripts.
+- `Utilities/AVAR_*/CLAUDE.md` holds the library's own rules; they do not apply here.
 - Every script starts with `clear all`, `close all`, `clc` (from Functions/script_AVAR_demonstrateAVAROfFIR.m:10-12): never run one in Sean's MATLAB.
 - Long runs, not timed: `script_AVAR_analyzeCONSTANTinFIRfilter.m` (1000 repeats of 450 filters, and an array of about 1.9 GB), `script_AVAR_findAVAREquiFIR2IIR_new.m` (100 orders times 500 repeats), `script_AVAR_analyzeRWinIIRfilter.m` (500 repeats).
 - High-order IIR filters: use `fcn_AVAR_filterButterworth`, never `[b,a] = butter(...)` with `filter`, which gave Inf from order 50 (B001).
 - Saved figures: 13 of the 21 come from the present scripts, 8 from the settings of January 2024. `Documents/Documentation_FIRandIIRfilters_figureCheck.md` lists each one with its settings (W010, W011). The random seed is fixed, so a script and its figure can be compared number by number. The figures go into papers: replace one only with Sean's yes.
 - "AVAR-equivalent" FIR order: always from the AVAR of the error (D011): 23, 226 and 352 for the three examples. Texts or figures from before 2026-12-25 may hold the orders from the AVAR of the output: 17, 118 and 182.
-- `fcn_AVAR_favar` must be given intervals that start at 1 (or 2); it does not refuse a later start, and then gives wrong values (W003, confirmed by a test).
+- `fcn_AVAR_favar` with a number of points other than 2^p+1 cuts the data and replaces the caller's list of intervals (from the library's code).

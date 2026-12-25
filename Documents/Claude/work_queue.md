@@ -15,77 +15,61 @@ Next IDs: Q013 · S001 · W015 · D014 · T001 · B002 · L001 · R001
 - **FIR, IIR**: the two filter types studied; here the IIR filters are Butterworth filters.
 - **AVAR-equivalent FIR**: a shortened copy of an IIR filter whose AVAR curve has stopped changing with length.
 - **Band-pass, low-pass**: a filter that keeps a middle range of frequencies, or only the low ones.
-- **Shared functions**: the 12 `fcn_AVAR_` functions whose home is AllanVarianceClassLibrary. `fcn_AVAR_filterButterworth` is this repo's own.
+- **The library**: AllanVarianceClassLibrary, installed into `Utilities/` by the demo script.
 
 ## Priorities
-*As of: 2026-12-25 00:34*
+*As of: 2026-12-25 01:06*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The repo follows the IVSG template v1.10
 *Asked for by Sean through the Kit for the night of 2026-12-25 (unattended). The study scripts are a record of finished work and are not rewritten.*
-- **Status:** Now
+- **Status:** Waiting
+- **Waits on:** Sean's run of the demo script
 - **Goal:** G2
-- **What:** Demo script with the template's bootstrap and menu, installer, `dependencies.json`, demo functions, `.gitignore`, README sections. The change list is in Item notes, W012.
+- **What:** (written and tested hidden) Demo script with the template's bootstrap and menu, installer, `dependencies.json`, demo functions, `.gitignore`, README sections. The change list is in Item notes, W012.
 - **Why:** Anyone in the lab can open the repo and know where to start.
 - **How:** Copies from the Templates repo, renamed for this repo; nothing inside the bootstrap block is changed.
 - **Then:** Sean runs the demo and merges.
-- **Next by:** Claude
-- **Next:** Write the demo script and test it hidden.
+- **Next by:** Sean
+- **Next:** Run `script_demo_FIRandIIRfilters` once.
 - **Sean's part:** Light: run the demo once, 5 min
-- **Duration:** Claude 1 h, Sean 5 min
+- **Duration:** Sean 5 min
 - **Can start:** now
-- **As of:** 2026-12-25 00:45
+- **As of:** 2026-12-25 01:06
 - **ID:** W012
 
 ### #2 Three short demos show what the repo does
 *Draft demos, not yet seen by Sean: FIR filter error, IIR filter error, and the matching FIR filter.*
-- **Status:** Now
+- **Status:** Waiting
+- **Waits on:** Sean's look at the drafts
 - **Goal:** G2
-- **What:** Three demo scripts in `DemoScripts/`, each with an explanation page and a picture of its last panel.
+- **What:** (written and tested hidden) Three demo scripts in `DemoScripts/`, each with an explanation page and a picture of its last panel.
 - **Why:** The study scripts take minutes to hours; a new reader needs something short.
 - **How:** Panels played by the template's navigator; each under a minute, from simulated data.
 - **Then:** Sean watches them and says what to change.
-- **Next by:** Claude
-- **Next:** Write the FIR demo.
+- **Next by:** Sean
+- **Next:** Watch the three demos from the menu and say what to change.
 - **Sean's part:** Light: watch three demos, 10 min
-- **Duration:** Claude 1 h 30 min, Sean 10 min
-- **Can start:** after W012
-- **As of:** 2026-12-25 00:45
+- **Duration:** Sean 10 min
+- **Can start:** now
+- **As of:** 2026-12-25 01:06
 - **ID:** W013
 
 ### #3 The study scripts that were never run in full are run once
 *Four scripts have not been run as they are: `script_AVAR_analyzeRWinFIRfilter.m`, `..._EG.m`, `script_AVAR_findAVAREquiFIR2IIR_MSE.m`, `..._new.m`; `script_AVAR_analyzeCONSTANTinFIRfilter.m` only shortened.*
-- **Status:** Waiting
+- **Status:** Now
 - **Goal:** G1
 - **What:** A short version of each, an estimate of the full time, then one full run where it is under 6 hours, with the numbers saved.
 - **Why:** A script that was never run may stop with an error, or give a figure nobody has checked.
 - **How:** Rules and results in `Documents/Claude/long_runs.md`.
 - **Then:** Sean looks at the results page.
 - **Next by:** Claude
-- **Next:** Short versions, after the release of AllanVarianceClassLibrary.
+- **Next:** Short versions, with the released library.
 - **Sean's part:** Unattended
 - **Duration:** not known until the short versions have run
-- **Can start:** when the Kit says the library is released
-- **Waits on:** the release of AllanVarianceClassLibrary
-- **As of:** 2026-12-25 00:45
+- **Can start:** now
+- **As of:** 2026-12-25 01:06
 - **ID:** W014
-
-### #4 The shared functions are corrected in their home and brought back here
-*The home repo took the request. Its own copy already has the right flicker formula, and the lost error reasons are fixed on its branch, not released yet.*
-- **Status:** Blocked
-- **Goal:** G3
-- **What:** Request REQ_FIRandIIRfilters_W009, taken there as its W009 on 2026-12-24: the flicker formula (right in its copy), lost error reasons (fixed, not released), a missing check (waits for a list of callers), a header line on sampled data (promised). `fcn_AVAR_avarFIR` and `fcn_AVAR_RDeltaRandomWalk` are not in that repo, so they are this repo's to fix; the wrong header of `fcn_AVAR_avarFIR` is corrected here. The interval-list problem of `fcn_AVAR_favar` (W003) is being tested there.
-- **Why:** Other repos use the same functions. No script here uses flicker noise, and all interval lists here start at 1, so results here are not affected.
-- **How:** When the receipt says Done, bring the corrected functions here and move the "KNOWN PROBLEM" cases of the tests to their BUG sections.
-- **Then:** Claude compares all 12 copies with the home repo's, if Sean allows reading it.
-- **Next by:** AllanVarianceClassLibrary
-- **Next:** Release the corrected functions and add Done to the receipt.
-- **Sean's part:** Unattended: nothing now
-- **Duration:** Claude 20 min
-- **Can start:** when the receipt says Done
-- **Waits on:** AllanVarianceClassLibrary (REQ_FIRandIIRfilters_W009, taken)
-- **As of:** 2026-12-25 00:13
-- **ID:** W009
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -143,6 +127,7 @@ Not changed: names, inputs and outputs of functions; the 15 study scripts; the n
 5. The header of `fcn_AVAR_avarFIR.m`, and 6. the error texts that do not match: shared functions, sent as W009.
 
 ## Finished (newest first)
+- 2026-12-25 W009 The shared functions come from AllanVarianceClassLibrary, release AVAR_2026_12_25, which holds the corrections. Six functions were replaced; the old copies and their tests are in `Archive/` (D013), and gave the same results in every case used here. Left open there, not needed here: the check of "correlation time" accepts `[2;1]`.
 - 2026-12-25 W011 Nine figures made again (D010, D011): three with wrong values, six with the matching FIR filter found from the AVAR of the error. Every figure's script and settings are on the figure-check page.
 - 2026-12-25 W010 Each of the 21 saved figures is matched to its script and settings: `Documents/Documentation_FIRandIIRfilters_figureCheck.md`. What to do with the old ones is W011.
 - 2026-12-24 MRG1 merged by Sean: `main` is at 505e8eb (kit setup and the first batch).
