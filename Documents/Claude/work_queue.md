@@ -1,5 +1,5 @@
-# Work queue: FIRandIIRfilters   (updated 2026-12-25)
-Next IDs: Q014 · S001 · W015 · D014 · T001 · B002 · L001 · R001
+# Work queue: FIRandIIRfilters   (updated 2026-12-29)
+Next IDs: Q014 · S001 · W017 · D014 · T001 · B002 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -18,7 +18,7 @@ Next IDs: Q014 · S001 · W015 · D014 · T001 · B002 · L001 · R001
 - **The library**: AllanVarianceClassLibrary, installed into `Utilities/` by the demo script.
 
 ## Priorities
-*As of: 2026-12-25 01:25*
+*As of: 2026-12-29 22:24*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The repo follows the IVSG template v1.10
@@ -54,6 +54,23 @@ Next IDs: Q014 · S001 · W015 · D014 · T001 · B002 · L001 · R001
 - **Can start:** now
 - **As of:** 2026-12-25 01:06
 - **ID:** W013
+
+### #3 Two functions refuse or handle the inputs they now get wrong
+*Found by reading on 2026-12-29 (REQ_0_AllanVarianceRoot_W002), not yet shown by a test. No study result here is affected, as far as reading the callers shows.*
+- **Status:** Waiting
+- **Waits on:** a request file from the coordinating agent, 0_AllanVarianceRoot, that gives the order of work
+- **Goal:** G1
+- **What:** (1) `fcn_AVAR_RDeltaRandomWalk` and `fcn_AVAR_RDeltaWhiteNoise` check the lag with the type 'non negative integer', which the library's checker does not have, so any lag is accepted. (2) `fcn_AVAR_mseMA`, noise model 2, is wrong at times shorter than the window: below 2/3 of the window its random-walk part is negative.
+- **Why:** A wrong input gives a wrong number without an error.
+- **How:** Failing tests first. The test of the lag now stands only under "Fail conditions" (`if 1==0`), so it never runs; the test of `fcn_AVAR_mseMA` looks only at sample 500, with windows up to 100.
+- **Then:** Sean merges.
+- **Next by:** Claude
+- **Next:** Write the two failing tests.
+- **Sean's part:** Unattended: nothing until the merge
+- **Duration:** Claude 10 min
+- **Can start:** when the order of work is given
+- **As of:** 2026-12-29 22:24
+- **ID:** W016
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -113,6 +130,7 @@ Not changed: names, inputs and outputs of functions; the 15 study scripts; the n
 5. The header of `fcn_AVAR_avarFIR.m`, and 6. the error texts that do not match: shared functions, sent as W009.
 
 ## Finished (newest first)
+- 2026-12-29 W015 Answered REQ_0_AllanVarianceRoot_W002: this repo's row of the Allan variance overview checked. Two findings confirmed by reading, now W016.
 - 2026-12-25 W014 The five study scripts not run before were run: three in full, two with 2 repeats and all repeats by a short calculation that gives the same numbers. Results: `Documents/Documentation_FIRandIIRfilters_studyResults.md`; two settings to decide on, Q013.
 - 2026-12-25 W009 The shared functions come from AllanVarianceClassLibrary, release AVAR_2026_12_25b (first AVAR_2026_12_25), which holds the corrections. Six functions were replaced; the old copies and their tests are in `Archive/` (D013), and gave the same results in every case used here. The last open item, times such as `[2;1]`, is refused since AVAR_2026_12_25b.
 - 2026-12-25 W011 Nine figures made again (D010, D011): three with wrong values, six with the matching FIR filter found from the AVAR of the error. Every figure's script and settings are on the figure-check page.
